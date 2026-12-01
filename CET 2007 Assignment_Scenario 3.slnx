@@ -1,3 +1,4 @@
 <Solution>
-  <Project Path="CET 2007 Assignment_Scenario 3.csproj" />
+  <Project Path="CET 2007 Assignment_Scenario 3.csproj" Id="4a6f28ae-bfdd-47c0-8a36-66d67e7a477c" />
+  <Project Path="BookingTests/UniversityBookingTests.csproj" Id="6bbacfac-860a-4dd0-9078-9d5f40eaed57" />
 </Solution>

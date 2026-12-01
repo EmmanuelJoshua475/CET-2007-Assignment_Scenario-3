@@ -1,0 +1,59 @@
+{
+  "Bookings": [
+    {
+      "RoomId": "STD-101",
+      "Session": {
+        "ModuleName": "Foundations",
+        "Date": "2027-01-12",
+        "StartTime": "09:00",
+        "EndTime": "10:00",
+        "Students": 18,
+        "RequiredEquipment": [
+          "projector"
+        ]
+      }
+    }
+  ],
+  "Rooms": [
+    {
+      "Id": "LAB-201",
+      "Name": "Computing Lab",
+      "RoomType": "Computer Lab",
+      "Capacity": 30,
+      "Workstations": 24,
+      "Equipment": [
+        "projector",
+        "whiteboard"
+      ]
+    },
+    {
+      "Id": "THE-301",
+      "Name": "Lecture Theatre",
+      "RoomType": "Lecture Theatre",
+      "Capacity": 120,
+      "Equipment": [
+        "projector",
+        "microphone"
+      ]
+    },
+    {
+      "Id": "STD-101",
+      "Name": "Seminar Room",
+      "RoomType": "Standard Room",
+      "Capacity": 30,
+      "Equipment": [
+        "projector",
+        "whiteboard"
+      ]
+    },
+    {
+      "Id": "STD-102",
+      "Name": "Tutorial Room",
+      "RoomType": "Standard Room",
+      "Capacity": 12,
+      "Equipment": [
+        "whiteboard"
+      ]
+    }
+  ]
+}

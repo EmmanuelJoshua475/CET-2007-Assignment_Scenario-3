@@ -1,0 +1,24 @@
+name: Booking system checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Restore and build .NET Framework 4.8
+        run: msbuild UniversityBooking.sln -restore -p:RestorePackagesConfig=true -p:Configuration=Release
+      - name: Run MSTest components
+        shell: pwsh
+        run: |
+          $finder = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $runner = & $finder -latest -products '*' -find '**\vstest.console.exe' | Select-Object -First 1
+          if (!$runner) { throw 'VSTest is required' }
+          & $runner BookingTests\bin\Release\UniversityBookingTests.dll /Logger:trx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $trx = Get-ChildItem TestResults -Filter '*.trx' | Select-Object -First 1
+          if (!$trx -or [int]([xml](Get-Content -Raw $trx.FullName)).TestRun.ResultSummary.Counters.executed -lt 25) { throw 'Incomplete test discovery' }
+      - name: Run system and acceptance cases
+        shell: pwsh
+        run: ./BookingTests/Run-ConsoleCases.ps1
+

@@ -1,0 +1,69 @@
+[
+  {
+    "ID": "S-01",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: LAB-201 | Computing Lab | Computer Lab | capacity 30 | equipment projector, whiteboard | workstations 24\r\nTHE-301 | Lecture Theatre | Lecture Theatre | capacity 120 | equipment projector, microphone\r\nSTD-101 | Seminar Room | Standard Room | capacity 30 | equipment projector, whiteboard\r\nSTD-102 | Tutorial Room | Standard Room | capacity 12 | equipment whiteboard\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Booking confirmed. std-101 | Design Studio | 2027-01-12 10:00-11:00\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Bookings: 2\r\nSTD-101 | Foundations | 2027-01-12 09:00-10:00 | students 18 | equipment projector\r\nSTD-101 | Design Studio | 2027-01-12 10:00-11:00 | students 30 | equipment PROJECTOR\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n",
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Bookings: 2\r\nSTD-101 | Foundations | 2027-01-12 09:00-10:00 | students 18 | equipment projector\r\nSTD-101 | Design Studio | 2027-01-12 10:00-11:00 | students 30 | equipment PROJECTOR\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n"
+    ]
+  },
+  {
+    "ID": "S-02",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Choose a number from 1 to 7.\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Request declined. Requested time overlaps Foundations in STD-101.\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Bookings: 1\r\nSTD-101 | Foundations | 2027-01-12 09:00-10:00 | students 18 | equipment projector\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n"
+    ]
+  },
+  {
+    "ID": "S-03",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n",
+      "Exit 1\r\nCannot open the booking system. Invalid JSON in 'C:\\Users\\Emman\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a48e6d30-819e-4c90-ac8e-e552274f0e2c}\\Temp\\4b20c948-d543-4c74-ac3a-83d7ceaf6011\\bookings.json'. Correct or restore the file. 'b' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.\r\n"
+    ]
+  },
+  {
+    "ID": "S-04",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n",
+      "Exit 1\r\nCannot open the booking system. The saved booking file is missing. Restore 'C:\\Users\\Emman\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{a48e6d30-819e-4c90-ac8e-e552274f0e2c}\\Temp\\18134eeb-ded5-45ab-9767-cc70ebed31cf\\bookings.json' from a backup.\r\n"
+    ]
+  },
+  {
+    "ID": "S-05",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Enter a positive whole number.\r\nNumber of students: Enter a positive whole number.\r\nNumber of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Booking confirmed. LAB-201 | Testing | 2027-01-12 09:00-10:00\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n"
+    ]
+  },
+  {
+    "ID": "A-01",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID or name: STD-101 | Seminar Room | Standard Room | capacity 30 | equipment projector, whiteboard\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID or name: LAB-201 | Computing Lab | Computer Lab | capacity 30 | equipment projector, whiteboard | workstations 24\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID or name: No matching rooms.\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: STD-102 | Tutorial Room | Standard Room | capacity 12 | equipment whiteboard\r\nLAB-201 | Computing Lab | Computer Lab | capacity 30 | equipment projector, whiteboard | workstations 24\r\nSTD-101 | Seminar Room | Standard Room | capacity 30 | equipment projector, whiteboard\r\nTHE-301 | Lecture Theatre | Lecture Theatre | capacity 120 | equipment projector, microphone\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n"
+    ]
+  },
+  {
+    "ID": "A-02",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Suitable. The room is available.\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Bookings: 1\r\nSTD-101 | Foundations | 2027-01-12 09:00-10:00 | students 18 | equipment projector\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Booking confirmed. LAB-201 | Lab skills | 2027-01-12 09:00-10:00\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Bookings: 2\r\nSTD-101 | Foundations | 2027-01-12 09:00-10:00 | students 18 | equipment projector\r\nLAB-201 | Lab skills | 2027-01-12 09:00-10:00 | students 24 | equipment projector\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n"
+    ]
+  },
+  {
+    "ID": "A-03",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Request declined. Insufficient workstations. LAB-201 has 24.\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Request declined. Insufficient capacity. STD-102 seats 12 students.\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Request declined. Missing required equipment: piano.\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Request declined. Unknown room: UNKNOWN\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Bookings: 1\r\nSTD-101 | Foundations | 2027-01-12 09:00-10:00 | students 18 | equipment projector\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n"
+    ]
+  },
+  {
+    "ID": "A-04",
+    "Status": "Passed",
+    "Actual": [
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Booking confirmed. std-101 | Design Studio | 2027-01-12 10:00-11:00\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Room ID: Module name: Number of students: Required equipment (comma-separated, or leave blank): Date (yyyy-MM-dd): Start time (HH:mm): End time (HH:mm): Request declined. Requested time overlaps Design Studio in STD-101.\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Bookings: 2\r\nSTD-101 | Foundations | 2027-01-12 09:00-10:00 | students 18 | equipment projector\r\nSTD-101 | Design Studio | 2027-01-12 10:00-11:00 | students 30 | equipment PROJECTOR\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n",
+      "Exit 0\r\nUniversity room booking\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Bookings: 2\r\nSTD-101 | Foundations | 2027-01-12 09:00-10:00 | students 18 | equipment projector\r\nSTD-101 | Design Studio | 2027-01-12 10:00-11:00 | students 30 | equipment PROJECTOR\r\n\r\n1 View rooms     2 Check suitability     3 Create booking\r\n4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit\r\nChoose 1-7: Goodbye.\r\n"
+    ]
+  }
+]

@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="bc18be26-41f8-4710-b220-875ce96ab850" name="Emman@BLACK_TRIBALMAN 2026-11-30 15:27:07" runUser="BLACK_TRIBALMAN\Emman" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T15:27:07.6892610+00:00" queuing="2026-11-30T15:27:07.6892610+00:00" start="2026-11-30T15:27:07.1499059+00:00" finish="2026-11-30T15:27:07.9420075+00:00" />
+  <TestSettings name="default" id="3972be32-392e-4b95-bc97-045ff1f1e5e3">
+    <Deployment runDeploymentRoot="Emman_BLACK_TRIBALMAN_2026-11-30_15_27_07" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d56b6655-ea83-468e-b297-2246d9dcf516" testId="de761c45-60fa-f9d7-cb62-7711f1028e03" testName="CreateBooking_RetryOccupiedRoom_PreservesFirstBooking" computerName="BLACK_TRIBALMAN" duration="00:00:00.0042987" startTime="2026-11-30T15:27:07.6789199+00:00" endTime="2026-11-30T15:27:07.6840424+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d56b6655-ea83-468e-b297-2246d9dcf516" />
+    <UnitTestResult executionId="e2c40b9e-b551-4e54-b75c-2b1a2d3e2213" testId="c1c084cc-1c3f-5a9c-03c2-bc7399bbdc44" testName="CheckSuitability_OneStudentOverCapacity_ReturnsCapacityReason" computerName="BLACK_TRIBALMAN" duration="00:00:00.0006886" startTime="2026-11-30T15:27:07.6717103+00:00" endTime="2026-11-30T15:27:07.6717103+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e2c40b9e-b551-4e54-b75c-2b1a2d3e2213" />
+    <UnitTestResult executionId="3d239441-1065-4e56-a525-dde8d66d0c43" testId="255c6223-9a99-17ee-d235-76c7b8df7d80" testName="CheckSuitability_ExactSeatingCapacity_ReturnsSuitable" computerName="BLACK_TRIBALMAN" duration="00:00:00.0023949" startTime="2026-11-30T15:27:07.6686553+00:00" endTime="2026-11-30T15:27:07.6717103+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d239441-1065-4e56-a525-dde8d66d0c43" />
+    <UnitTestResult executionId="b78aec39-18d3-46a1-833a-85187a5fc2ba" testId="b47e7095-e705-94dc-8214-8bdabb0fff03" testName="CreateBooking_LogFails_PreservesCommitAndReturnsWarning" computerName="BLACK_TRIBALMAN" duration="00:00:00.0002166" startTime="2026-11-30T15:27:07.6840424+00:00" endTime="2026-11-30T15:27:07.6850834+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b78aec39-18d3-46a1-833a-85187a5fc2ba" />
+    <UnitTestResult executionId="4edee192-deff-4e21-8de5-cf01c90a6fc7" testId="d1dc39a3-b1ab-0b83-6d79-c2c3bb38fe6c" testName="CreateBooking_SaveFails_CanRetryWithoutPhantomBooking" computerName="BLACK_TRIBALMAN" duration="00:00:00.0003926" startTime="2026-11-30T15:27:07.6840424+00:00" endTime="2026-11-30T15:27:07.6840424+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4edee192-deff-4e21-8de5-cf01c90a6fc7" />
+    <UnitTestResult executionId="f1e9f07f-9689-4515-ab51-3ec88c97e945" testId="4cfe9f29-f711-cafc-a10e-554031f6505b" testName="Create_UnknownRoomType_ThrowsBookingException" computerName="BLACK_TRIBALMAN" duration="00:00:00.0010830" startTime="2026-11-30T15:27:07.6676254+00:00" endTime="2026-11-30T15:27:07.6686553+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1e9f07f-9689-4515-ab51-3ec88c97e945" />
+    <UnitTestResult executionId="aaa6f01c-1121-4fd4-a740-b450f73f4f2a" testId="28d96997-5f22-e52c-1f70-989bdb3bc79d" testName="Create_LectureTheatre_BuildsNamedSubtype" computerName="BLACK_TRIBALMAN" duration="00:00:00.0065080" startTime="2026-11-30T15:27:07.6138242+00:00" endTime="2026-11-30T15:27:07.6609673+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aaa6f01c-1121-4fd4-a740-b450f73f4f2a" />
+    <UnitTestResult executionId="b35fb459-f0ff-489e-9a23-21371b0e485d" testId="92d3874b-e44e-caba-0009-c89ff31a5f33" testName="CheckSuitability_ExactWorkstationCount_ReturnsSuitable" computerName="BLACK_TRIBALMAN" duration="00:00:00.0003522" startTime="2026-11-30T15:27:07.6727942+00:00" endTime="2026-11-30T15:27:07.6727942+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b35fb459-f0ff-489e-9a23-21371b0e485d" />
+    <UnitTestResult executionId="cf2870a7-186f-4be7-9cdc-44df08077c26" testId="81fd2c83-ead5-ead6-4849-d7d174447d06" testName="CheckSuitability_OneStudentOverWorkstations_ReturnsWorkstationReason" computerName="BLACK_TRIBALMAN" duration="00:00:00.0001724" startTime="2026-11-30T15:27:07.6727942+00:00" endTime="2026-11-30T15:27:07.6738325+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cf2870a7-186f-4be7-9cdc-44df08077c26" />
+    <UnitTestResult executionId="69da5218-1bc4-494a-9276-9dbb2ddb08e7" testId="14a9819b-a6de-c1af-0e56-8f69db600558" testName="ValidateSession_InvalidClockTime_ReturnsReason" computerName="BLACK_TRIBALMAN" duration="00:00:00.0000478" startTime="2026-11-30T15:27:07.6779028+00:00" endTime="2026-11-30T15:27:07.6789199+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69da5218-1bc4-494a-9276-9dbb2ddb08e7" />
+    <UnitTestResult executionId="24202c65-df75-4e5b-9757-b9e525b2ceca" testId="199c94a5-2de3-a7a6-ec36-7899210e4a5a" testName="Equipment_EditReturnedList_IsolatedFromRoom" computerName="BLACK_TRIBALMAN" duration="00:00:00.0001678" startTime="2026-11-30T15:27:07.6738325+00:00" endTime="2026-11-30T15:27:07.6738325+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="24202c65-df75-4e5b-9757-b9e525b2ceca" />
+    <UnitTestResult executionId="884e76d9-0df4-4090-997f-1fb1e7ee4d4e" testId="2f6862ef-3c17-2867-8c06-b7a95dc41d2d" testName="SortRoomsByCapacity_TiedRooms_PreservesOrderAndCatalogue" computerName="BLACK_TRIBALMAN" duration="00:00:00.0164469" startTime="2026-11-30T15:27:07.6850834+00:00" endTime="2026-11-30T15:27:07.7014373+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="884e76d9-0df4-4090-997f-1fb1e7ee4d4e" />
+    <UnitTestResult executionId="9db1bd59-0323-4a0a-8aba-799f6e75ffbd" testId="03d65b92-aff3-dea3-6196-94071039aa33" testName="Overlaps_OneMinuteIntersection_ReturnsTrue" computerName="BLACK_TRIBALMAN" duration="00:00:00.0000625" startTime="2026-11-30T15:27:07.6789199+00:00" endTime="2026-11-30T15:27:07.6789199+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9db1bd59-0323-4a0a-8aba-799f6e75ffbd" />
+    <UnitTestResult executionId="5ce336c0-638f-4317-b3ca-4207e32331ce" testId="45374da1-cddd-a178-1a91-96b7fb2e587a" testName="Overlaps_IdenticalIntervals_ReturnsTrue" computerName="BLACK_TRIBALMAN" duration="00:00:00.0000648" startTime="2026-11-30T15:27:07.6789199+00:00" endTime="2026-11-30T15:27:07.6789199+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ce336c0-638f-4317-b3ca-4207e32331ce" />
+    <UnitTestResult executionId="13d5d21c-1adf-4de2-98ba-2ec580bcfb14" testId="3d177e0d-8828-3f7a-918b-81f2653d1a18" testName="ValidateSession_ImpossibleDate_ReturnsReason" computerName="BLACK_TRIBALMAN" duration="00:00:00.0001498" startTime="2026-11-30T15:27:07.6768848+00:00" endTime="2026-11-30T15:27:07.6779028+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="13d5d21c-1adf-4de2-98ba-2ec580bcfb14" />
+    <UnitTestResult executionId="81dc485c-61f3-4a9e-8acf-f92b5b0dba7c" testId="d359199e-56d6-7eaf-2e18-ad186416933e" testName="Overlaps_ContainedInterval_ReturnsTrueBothWays" computerName="BLACK_TRIBALMAN" duration="00:00:00.0001344" startTime="2026-11-30T15:27:07.6789199+00:00" endTime="2026-11-30T15:27:07.6789199+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="81dc485c-61f3-4a9e-8acf-f92b5b0dba7c" />
+    <UnitTestResult executionId="af0bbb9e-ac9d-428b-8d66-9140ac23ea84" testId="13c9a273-3d3c-f194-a80e-2acabc2f39af" testName="ValidateSession_EndBeforeStart_ReturnsReason" computerName="BLACK_TRIBALMAN" duration="00:00:00.0000737" startTime="2026-11-30T15:27:07.6779028+00:00" endTime="2026-11-30T15:27:07.6779028+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af0bbb9e-ac9d-428b-8d66-9140ac23ea84" />
+    <UnitTestResult executionId="eab58770-e694-49f6-8007-9d8ff627308f" testId="c20b96c7-3f75-174d-1b3e-225fcdf58f89" testName="ValidateSession_EndEqualsStart_ReturnsReason" computerName="BLACK_TRIBALMAN" duration="00:00:00.0001603" startTime="2026-11-30T15:27:07.6779028+00:00" endTime="2026-11-30T15:27:07.6779028+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eab58770-e694-49f6-8007-9d8ff627308f" />
+    <UnitTestResult executionId="1c413202-7081-450a-b320-f2f1c58ebbda" testId="88071058-1c1d-2f8a-ebaa-fbc566dd58c6" testName="CheckSuitability_OneOfTwoItemsMissing_IdentifiesMissingEquipment" computerName="BLACK_TRIBALMAN" duration="00:00:00.0001884" startTime="2026-11-30T15:27:07.6717103+00:00" endTime="2026-11-30T15:27:07.6727942+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1c413202-7081-450a-b320-f2f1c58ebbda" />
+    <UnitTestResult executionId="496a8cab-7914-4165-9adf-80da5eb41b3a" testId="03148f17-2221-1d07-cd32-e664045c5d90" testName="Load_AfterSave_RestoresBookingAndLog" computerName="BLACK_TRIBALMAN" duration="00:00:00.2178604" startTime="2026-11-30T15:27:07.7014373+00:00" endTime="2026-11-30T15:27:07.9205835+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="496a8cab-7914-4165-9adf-80da5eb41b3a" />
+    <UnitTestResult executionId="8421a86a-473c-49cc-9e0b-89d773f87eb5" testId="11766d3f-cd75-cf7b-b581-89b7359086bf" testName="Overlaps_TouchingIntervals_ReturnsFalseBothWays" computerName="BLACK_TRIBALMAN" duration="00:00:00.0002667" startTime="2026-11-30T15:27:07.6789199+00:00" endTime="2026-11-30T15:27:07.6789199+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8421a86a-473c-49cc-9e0b-89d773f87eb5" />
+    <UnitTestResult executionId="eb17333a-4f00-42c9-88c9-ff4e69b651d9" testId="d114387a-49ad-0116-56f0-405b1c5f0c4b" testName="ValidateSession_ZeroStudents_ReturnsReason" computerName="BLACK_TRIBALMAN" duration="00:00:00.0000655" startTime="2026-11-30T15:27:07.6779028+00:00" endTime="2026-11-30T15:27:07.6779028+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb17333a-4f00-42c9-88c9-ff4e69b651d9" />
+    <UnitTestResult executionId="1c7f9063-8680-4f15-80a4-ac82df96d655" testId="01704832-c42d-9f3a-3cf5-3a0c6f76488d" testName="ValidateSession_BlankModule_ReturnsReason" computerName="BLACK_TRIBALMAN" duration="00:00:00.0000868" startTime="2026-11-30T15:27:07.6779028+00:00" endTime="2026-11-30T15:27:07.6779028+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1c7f9063-8680-4f15-80a4-ac82df96d655" />
+    <UnitTestResult executionId="d5529e00-16b1-43af-9e9f-f77a4fa5ce9b" testId="dc1595ea-6f2b-164f-2057-796c6273cea1" testName="CheckSuitability_MixedCaseEquipment_ReturnsSuitable" computerName="BLACK_TRIBALMAN" duration="00:00:00.0001752" startTime="2026-11-30T15:27:07.6727942+00:00" endTime="2026-11-30T15:27:07.6727942+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5529e00-16b1-43af-9e9f-f77a4fa5ce9b" />
+    <UnitTestResult executionId="a24dfb40-6cd3-4574-aaae-8d219a9b48d1" testId="b95a52a3-28e7-5af0-ab04-07c5ca539872" testName="ValidateSession_LeapDay_ReturnsValid" computerName="BLACK_TRIBALMAN" duration="00:00:00.0001627" startTime="2026-11-30T15:27:07.6768848+00:00" endTime="2026-11-30T15:27:07.6768848+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a24dfb40-6cd3-4574-aaae-8d219a9b48d1" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CheckSuitability_ExactSeatingCapacity_ReturnsSuitable" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="255c6223-9a99-17ee-d235-76c7b8df7d80">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="3d239441-1065-4e56-a525-dde8d66d0c43" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="CheckSuitability_ExactSeatingCapacity_ReturnsSuitable" />
+    </UnitTest>
+    <UnitTest name="CheckSuitability_MixedCaseEquipment_ReturnsSuitable" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="dc1595ea-6f2b-164f-2057-796c6273cea1">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="d5529e00-16b1-43af-9e9f-f77a4fa5ce9b" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="CheckSuitability_MixedCaseEquipment_ReturnsSuitable" />
+    </UnitTest>
+    <UnitTest name="ValidateSession_InvalidClockTime_ReturnsReason" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="14a9819b-a6de-c1af-0e56-8f69db600558">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="69da5218-1bc4-494a-9276-9dbb2ddb08e7" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="ValidateSession_InvalidClockTime_ReturnsReason" />
+    </UnitTest>
+    <UnitTest name="SortRoomsByCapacity_TiedRooms_PreservesOrderAndCatalogue" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="2f6862ef-3c17-2867-8c06-b7a95dc41d2d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="884e76d9-0df4-4090-997f-1fb1e7ee4d4e" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingServiceTests" name="SortRoomsByCapacity_TiedRooms_PreservesOrderAndCatalogue" />
+    </UnitTest>
+    <UnitTest name="ValidateSession_ImpossibleDate_ReturnsReason" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="3d177e0d-8828-3f7a-918b-81f2653d1a18">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="13d5d21c-1adf-4de2-98ba-2ec580bcfb14" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="ValidateSession_ImpossibleDate_ReturnsReason" />
+    </UnitTest>
+    <UnitTest name="CheckSuitability_ExactWorkstationCount_ReturnsSuitable" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="92d3874b-e44e-caba-0009-c89ff31a5f33">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="b35fb459-f0ff-489e-9a23-21371b0e485d" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="CheckSuitability_ExactWorkstationCount_ReturnsSuitable" />
+    </UnitTest>
+    <UnitTest name="ValidateSession_BlankModule_ReturnsReason" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="01704832-c42d-9f3a-3cf5-3a0c6f76488d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="1c7f9063-8680-4f15-80a4-ac82df96d655" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="ValidateSession_BlankModule_ReturnsReason" />
+    </UnitTest>
+    <UnitTest name="ValidateSession_ZeroStudents_ReturnsReason" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="d114387a-49ad-0116-56f0-405b1c5f0c4b">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="eb17333a-4f00-42c9-88c9-ff4e69b651d9" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="ValidateSession_ZeroStudents_ReturnsReason" />
+    </UnitTest>
+    <UnitTest name="CheckSuitability_OneStudentOverWorkstations_ReturnsWorkstationReason" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="81fd2c83-ead5-ead6-4849-d7d174447d06">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="cf2870a7-186f-4be7-9cdc-44df08077c26" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="CheckSuitability_OneStudentOverWorkstations_ReturnsWorkstationReason" />
+    </UnitTest>
+    <UnitTest name="Equipment_EditReturnedList_IsolatedFromRoom" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="199c94a5-2de3-a7a6-ec36-7899210e4a5a">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="24202c65-df75-4e5b-9757-b9e525b2ceca" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="Equipment_EditReturnedList_IsolatedFromRoom" />
+    </UnitTest>
+    <UnitTest name="CheckSuitability_OneStudentOverCapacity_ReturnsCapacityReason" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="c1c084cc-1c3f-5a9c-03c2-bc7399bbdc44">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="e2c40b9e-b551-4e54-b75c-2b1a2d3e2213" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="CheckSuitability_OneStudentOverCapacity_ReturnsCapacityReason" />
+    </UnitTest>
+    <UnitTest name="CreateBooking_RetryOccupiedRoom_PreservesFirstBooking" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="de761c45-60fa-f9d7-cb62-7711f1028e03">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="d56b6655-ea83-468e-b297-2246d9dcf516" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingServiceTests" name="CreateBooking_RetryOccupiedRoom_PreservesFirstBooking" />
+    </UnitTest>
+    <UnitTest name="ValidateSession_EndEqualsStart_ReturnsReason" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="c20b96c7-3f75-174d-1b3e-225fcdf58f89">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="eab58770-e694-49f6-8007-9d8ff627308f" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="ValidateSession_EndEqualsStart_ReturnsReason" />
+    </UnitTest>
+    <UnitTest name="CreateBooking_LogFails_PreservesCommitAndReturnsWarning" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="b47e7095-e705-94dc-8214-8bdabb0fff03">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="b78aec39-18d3-46a1-833a-85187a5fc2ba" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingServiceTests" name="CreateBooking_LogFails_PreservesCommitAndReturnsWarning" />
+    </UnitTest>
+    <UnitTest name="CreateBooking_SaveFails_CanRetryWithoutPhantomBooking" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="d1dc39a3-b1ab-0b83-6d79-c2c3bb38fe6c">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="4edee192-deff-4e21-8de5-cf01c90a6fc7" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingServiceTests" name="CreateBooking_SaveFails_CanRetryWithoutPhantomBooking" />
+    </UnitTest>
+    <UnitTest name="ValidateSession_EndBeforeStart_ReturnsReason" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="13c9a273-3d3c-f194-a80e-2acabc2f39af">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="af0bbb9e-ac9d-428b-8d66-9140ac23ea84" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="ValidateSession_EndBeforeStart_ReturnsReason" />
+    </UnitTest>
+    <UnitTest name="Overlaps_OneMinuteIntersection_ReturnsTrue" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="03d65b92-aff3-dea3-6196-94071039aa33">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="9db1bd59-0323-4a0a-8aba-799f6e75ffbd" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="Overlaps_OneMinuteIntersection_ReturnsTrue" />
+    </UnitTest>
+    <UnitTest name="ValidateSession_LeapDay_ReturnsValid" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="b95a52a3-28e7-5af0-ab04-07c5ca539872">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="a24dfb40-6cd3-4574-aaae-8d219a9b48d1" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="ValidateSession_LeapDay_ReturnsValid" />
+    </UnitTest>
+    <UnitTest name="Create_UnknownRoomType_ThrowsBookingException" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="4cfe9f29-f711-cafc-a10e-554031f6505b">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="f1e9f07f-9689-4515-ab51-3ec88c97e945" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="Create_UnknownRoomType_ThrowsBookingException" />
+    </UnitTest>
+    <UnitTest name="Overlaps_IdenticalIntervals_ReturnsTrue" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="45374da1-cddd-a178-1a91-96b7fb2e587a">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="5ce336c0-638f-4317-b3ca-4207e32331ce" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="Overlaps_IdenticalIntervals_ReturnsTrue" />
+    </UnitTest>
+    <UnitTest name="Create_LectureTheatre_BuildsNamedSubtype" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="28d96997-5f22-e52c-1f70-989bdb3bc79d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="aaa6f01c-1121-4fd4-a740-b450f73f4f2a" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="Create_LectureTheatre_BuildsNamedSubtype" />
+    </UnitTest>
+    <UnitTest name="Load_AfterSave_RestoresBookingAndLog" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="03148f17-2221-1d07-cd32-e664045c5d90">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="496a8cab-7914-4165-9adf-80da5eb41b3a" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_JsonBookingStoreTests" name="Load_AfterSave_RestoresBookingAndLog" />
+    </UnitTest>
+    <UnitTest name="CheckSuitability_OneOfTwoItemsMissing_IdentifiesMissingEquipment" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="88071058-1c1d-2f8a-ebaa-fbc566dd58c6">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="1c413202-7081-450a-b320-f2f1c58ebbda" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_RoomTests" name="CheckSuitability_OneOfTwoItemsMissing_IdentifiesMissingEquipment" />
+    </UnitTest>
+    <UnitTest name="Overlaps_ContainedInterval_ReturnsTrueBothWays" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="d359199e-56d6-7eaf-2e18-ad186416933e">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="81dc485c-61f3-4a9e-8acf-f92b5b0dba7c" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="Overlaps_ContainedInterval_ReturnsTrueBothWays" />
+    </UnitTest>
+    <UnitTest name="Overlaps_TouchingIntervals_ReturnsFalseBothWays" storage="c:\users\emman\onedrive\desktop\cet 2007 assignment\cet 2007 assignment_scenario 3\bookingtests\bin\release\universitybookingtests.dll" id="11766d3f-cd75-cf7b-b581-89b7359086bf">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Unit" />
+      </TestCategory>
+      <Execution id="8421a86a-473c-49cc-9e0b-89d773f87eb5" />
+      <TestMethod codeBase="C:\Users\Emman\OneDrive\Desktop\CET 2007 Assignment\CET 2007 Assignment_Scenario 3\BookingTests\bin\Release\UniversityBookingTests.dll" adapterTypeName="executor://mstestadapter/v2" className="UniversityBookingTests.TestFixture_BookingRulesTests" name="Overlaps_TouchingIntervals_ReturnsFalseBothWays" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="de761c45-60fa-f9d7-cb62-7711f1028e03" executionId="d56b6655-ea83-468e-b297-2246d9dcf516" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c1c084cc-1c3f-5a9c-03c2-bc7399bbdc44" executionId="e2c40b9e-b551-4e54-b75c-2b1a2d3e2213" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="255c6223-9a99-17ee-d235-76c7b8df7d80" executionId="3d239441-1065-4e56-a525-dde8d66d0c43" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b47e7095-e705-94dc-8214-8bdabb0fff03" executionId="b78aec39-18d3-46a1-833a-85187a5fc2ba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1dc39a3-b1ab-0b83-6d79-c2c3bb38fe6c" executionId="4edee192-deff-4e21-8de5-cf01c90a6fc7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4cfe9f29-f711-cafc-a10e-554031f6505b" executionId="f1e9f07f-9689-4515-ab51-3ec88c97e945" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="28d96997-5f22-e52c-1f70-989bdb3bc79d" executionId="aaa6f01c-1121-4fd4-a740-b450f73f4f2a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92d3874b-e44e-caba-0009-c89ff31a5f33" executionId="b35fb459-f0ff-489e-9a23-21371b0e485d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="81fd2c83-ead5-ead6-4849-d7d174447d06" executionId="cf2870a7-186f-4be7-9cdc-44df08077c26" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14a9819b-a6de-c1af-0e56-8f69db600558" executionId="69da5218-1bc4-494a-9276-9dbb2ddb08e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="199c94a5-2de3-a7a6-ec36-7899210e4a5a" executionId="24202c65-df75-4e5b-9757-b9e525b2ceca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2f6862ef-3c17-2867-8c06-b7a95dc41d2d" executionId="884e76d9-0df4-4090-997f-1fb1e7ee4d4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03d65b92-aff3-dea3-6196-94071039aa33" executionId="9db1bd59-0323-4a0a-8aba-799f6e75ffbd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45374da1-cddd-a178-1a91-96b7fb2e587a" executionId="5ce336c0-638f-4317-b3ca-4207e32331ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d177e0d-8828-3f7a-918b-81f2653d1a18" executionId="13d5d21c-1adf-4de2-98ba-2ec580bcfb14" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d359199e-56d6-7eaf-2e18-ad186416933e" executionId="81dc485c-61f3-4a9e-8acf-f92b5b0dba7c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13c9a273-3d3c-f194-a80e-2acabc2f39af" executionId="af0bbb9e-ac9d-428b-8d66-9140ac23ea84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c20b96c7-3f75-174d-1b3e-225fcdf58f89" executionId="eab58770-e694-49f6-8007-9d8ff627308f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="88071058-1c1d-2f8a-ebaa-fbc566dd58c6" executionId="1c413202-7081-450a-b320-f2f1c58ebbda" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03148f17-2221-1d07-cd32-e664045c5d90" executionId="496a8cab-7914-4165-9adf-80da5eb41b3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11766d3f-cd75-cf7b-b581-89b7359086bf" executionId="8421a86a-473c-49cc-9e0b-89d773f87eb5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d114387a-49ad-0116-56f0-405b1c5f0c4b" executionId="eb17333a-4f00-42c9-88c9-ff4e69b651d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01704832-c42d-9f3a-3cf5-3a0c6f76488d" executionId="1c7f9063-8680-4f15-80a4-ac82df96d655" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc1595ea-6f2b-164f-2057-796c6273cea1" executionId="d5529e00-16b1-43af-9e9f-f77a4fa5ce9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b95a52a3-28e7-5af0-ab04-07c5ca539872" executionId="a24dfb40-6cd3-4574-aaae-8d219a9b48d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="25" executed="25" passed="25" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>
