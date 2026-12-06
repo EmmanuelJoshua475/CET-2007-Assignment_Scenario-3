@@ -2,67 +2,67 @@ using System.Collections.Generic;
 
 namespace UniversityBooking
 {
-    /// <summary>The details saved for one room in the JSON file.</summary>
+    /// <summary>Room description in the JSON catalogue.</summary>
     public sealed class RoomRecord
     {
-        /// <summary>The code that identifies the room, such as LAB-201.</summary>
+        /// <summary>Unique university room identifier.</summary>
         public string Id { get; set; }
 
-        /// <summary>The room name staff see in the menu.</summary>
+        /// <summary>Name shown in the staff directory.</summary>
         public string Name { get; set; }
 
-        /// <summary>The type of room to create when the catalogue is loaded.</summary>
+        /// <summary>Room category used by the room factory.</summary>
         public string RoomType { get; set; }
 
-        /// <summary>How many students can sit in the room.</summary>
+        /// <summary>Number of student seats.</summary>
         public int Capacity { get; set; }
 
-        /// <summary>The number of computers in a lab.</summary>
+        /// <summary>Available workstations for a computer lab.</summary>
         public int? Workstations { get; set; }
 
-        /// <summary>The equipment staff can use in this room.</summary>
+        /// <summary>Equipment available for teaching in the room.</summary>
         public List<string> Equipment { get; set; }
     }
 
-    /// <summary>The date, times and room requirements for one teaching session.</summary>
+    /// <summary>Teaching requirements and the requested time interval on one day.</summary>
     public sealed class TeachingSession
     {
-        /// <summary>The module being taught.</summary>
+        /// <summary>Module for which staff need the room.</summary>
         public string ModuleName { get; set; }
 
-        /// <summary>The session date in yyyy-MM-dd format.</summary>
+        /// <summary>Calendar date in yyyy-MM-dd form.</summary>
         public string Date { get; set; }
 
-        /// <summary>The time the session starts, written as HH:mm.</summary>
+        /// <summary>Inclusive starting time in 24-hour HH:mm form.</summary>
         public string StartTime { get; set; }
 
-        /// <summary>The time the room becomes free again, written as HH:mm.</summary>
+        /// <summary>Exclusive finishing time in 24-hour HH:mm form.</summary>
         public string EndTime { get; set; }
 
-        /// <summary>How many students will attend.</summary>
+        /// <summary>Number of students who need places.</summary>
         public int Students { get; set; }
 
-        /// <summary>The equipment the session needs.</summary>
+        /// <summary>Equipment needed for this session.</summary>
         public List<string> RequiredEquipment { get; set; }
     }
 
-    /// <summary>A teaching session booked into a particular room.</summary>
+    /// <summary>An accepted teaching session and the identifier of its reserved room.</summary>
     public sealed class Booking
     {
-        /// <summary>The ID of the room reserved for this session.</summary>
+        /// <summary>Identifier matching a room in the catalogue.</summary>
         public string RoomId { get; set; }
 
-        /// <summary>The details of the class using the room.</summary>
+        /// <summary>The scheduled teaching session.</summary>
         public TeachingSession Session { get; set; }
     }
 
-    /// <summary>The rooms and bookings stored together in the JSON file.</summary>
+    /// <summary>One JSON document containing the room directory and its bookings.</summary>
     public sealed class BookingData
     {
-        /// <summary>The rooms in the order they appear in the file.</summary>
+        /// <summary>Room records in catalogue order.</summary>
         public List<RoomRecord> Rooms { get; set; }
 
-        /// <summary>The sessions booked into those rooms.</summary>
+        /// <summary>Reservations referring to the room directory.</summary>
         public List<Booking> Bookings { get; set; }
     }
 }

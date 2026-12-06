@@ -11,7 +11,7 @@ namespace UniversityBookingTests
         [Description("U-10")]
         public void ValidateSession_LeapDay_ReturnsValid()
         {
-            TeachingSession session = BookingExamples.Session();
+            TeachingSession session = TestData.Session();
             session.Date = "2028-02-29";
             Assert.IsNull(BookingRules.ValidateSession(session));
         }
@@ -20,7 +20,7 @@ namespace UniversityBookingTests
         [Description("U-11")]
         public void ValidateSession_ImpossibleDate_ReturnsReason()
         {
-            TeachingSession session = BookingExamples.Session();
+            TeachingSession session = TestData.Session();
             session.Date = "2027-02-29";
             StringAssert.Contains(BookingRules.ValidateSession(session).ToLowerInvariant(), "date");
         }
@@ -29,28 +29,28 @@ namespace UniversityBookingTests
         [Description("U-12")]
         public void ValidateSession_EndEqualsStart_ReturnsReason()
         {
-            Assert.IsNotNull(BookingRules.ValidateSession(BookingExamples.Session(start: "10:00", end: "10:00")));
+            Assert.IsNotNull(BookingRules.ValidateSession(TestData.Session(start: "10:00", end: "10:00")));
         }
 
         [TestMethod]
         [Description("U-13")]
         public void ValidateSession_EndBeforeStart_ReturnsReason()
         {
-            Assert.IsNotNull(BookingRules.ValidateSession(BookingExamples.Session(start: "10:00", end: "09:59")));
+            Assert.IsNotNull(BookingRules.ValidateSession(TestData.Session(start: "10:00", end: "09:59")));
         }
 
         [TestMethod]
         [Description("U-14")]
         public void ValidateSession_ZeroStudents_ReturnsReason()
         {
-            Assert.IsNotNull(BookingRules.ValidateSession(BookingExamples.Session(0)));
+            Assert.IsNotNull(BookingRules.ValidateSession(TestData.Session(0)));
         }
 
         [TestMethod]
         [Description("U-15")]
         public void ValidateSession_BlankModule_ReturnsReason()
         {
-            TeachingSession session = BookingExamples.Session();
+            TeachingSession session = TestData.Session();
             session.ModuleName = "  ";
             Assert.IsNotNull(BookingRules.ValidateSession(session));
         }
@@ -59,7 +59,7 @@ namespace UniversityBookingTests
         [Description("U-16")]
         public void ValidateSession_InvalidClockTime_ReturnsReason()
         {
-            Assert.IsNotNull(BookingRules.ValidateSession(BookingExamples.Session(start: "24:01")));
+            Assert.IsNotNull(BookingRules.ValidateSession(TestData.Session(start: "24:01")));
         }
 
         [TestMethod]

@@ -12,7 +12,7 @@ namespace UniversityBookingTests
         [Description("U-01")]
         public void Create_LectureTheatre_BuildsNamedSubtype()
         {
-            Room room = RoomFactory.Create(BookingExamples.Room("C", "East Theatre", 120, "Lecture Theatre"));
+            Room room = RoomFactory.Create(TestData.Room("C", "East Theatre", 120, "Lecture Theatre"));
 
             Assert.IsInstanceOfType(room, typeof(LectureTheatre));
             Assert.AreEqual("C", room.Id);
@@ -25,7 +25,7 @@ namespace UniversityBookingTests
         [Description("U-02")]
         public void Create_UnknownRoomType_ThrowsBookingException()
         {
-            RoomRecord record = BookingExamples.Room(type: "Observatory");
+            RoomRecord record = TestData.Room(type: "Observatory");
             Assert.ThrowsException<BookingException>(() => RoomFactory.Create(record));
         }
 
@@ -33,24 +33,24 @@ namespace UniversityBookingTests
         [Description("U-03")]
         public void CheckSuitability_ExactSeatingCapacity_ReturnsSuitable()
         {
-            Room room = RoomFactory.Create(BookingExamples.Room());
-            Assert.IsNull(room.CheckSuitability(BookingExamples.Session(30)));
+            Room room = RoomFactory.Create(TestData.Room());
+            Assert.IsNull(room.CheckSuitability(TestData.Session(30)));
         }
 
         [TestMethod]
         [Description("U-04")]
         public void CheckSuitability_OneStudentOverCapacity_ReturnsCapacityReason()
         {
-            Room room = RoomFactory.Create(BookingExamples.Room());
-            StringAssert.Contains(room.CheckSuitability(BookingExamples.Session(31)).ToLowerInvariant(), "capacity");
+            Room room = RoomFactory.Create(TestData.Room());
+            StringAssert.Contains(room.CheckSuitability(TestData.Session(31)).ToLowerInvariant(), "capacity");
         }
 
         [TestMethod]
         [Description("U-05")]
         public void CheckSuitability_OneOfTwoItemsMissing_IdentifiesMissingEquipment()
         {
-            Room room = RoomFactory.Create(BookingExamples.Room());
-            TeachingSession session = BookingExamples.Session();
+            Room room = RoomFactory.Create(TestData.Room());
+            TeachingSession session = TestData.Session();
             session.RequiredEquipment.Add("Microscope");
 
             StringAssert.Contains(room.CheckSuitability(session).ToLowerInvariant(), "microscope");
@@ -60,8 +60,8 @@ namespace UniversityBookingTests
         [Description("U-06")]
         public void CheckSuitability_MixedCaseEquipment_ReturnsSuitable()
         {
-            Room room = RoomFactory.Create(BookingExamples.Room());
-            TeachingSession session = BookingExamples.Session();
+            Room room = RoomFactory.Create(TestData.Room());
+            TeachingSession session = TestData.Session();
             session.RequiredEquipment = new List<string> { "PROJECTOR", "speakers" };
 
             Assert.IsNull(room.CheckSuitability(session));
@@ -71,23 +71,23 @@ namespace UniversityBookingTests
         [Description("U-07")]
         public void CheckSuitability_ExactWorkstationCount_ReturnsSuitable()
         {
-            Room room = RoomFactory.Create(BookingExamples.Room(type: "Computer Lab", workstations: 12));
-            Assert.IsNull(room.CheckSuitability(BookingExamples.Session(12)));
+            Room room = RoomFactory.Create(TestData.Room(type: "Computer Lab", workstations: 12));
+            Assert.IsNull(room.CheckSuitability(TestData.Session(12)));
         }
 
         [TestMethod]
         [Description("U-08")]
         public void CheckSuitability_OneStudentOverWorkstations_ReturnsWorkstationReason()
         {
-            Room room = RoomFactory.Create(BookingExamples.Room(type: "Computer Lab", workstations: 12));
-            StringAssert.Contains(room.CheckSuitability(BookingExamples.Session(13)).ToLowerInvariant(), "workstation");
+            Room room = RoomFactory.Create(TestData.Room(type: "Computer Lab", workstations: 12));
+            StringAssert.Contains(room.CheckSuitability(TestData.Session(13)).ToLowerInvariant(), "workstation");
         }
 
         [TestMethod]
         [Description("U-09")]
         public void Equipment_EditReturnedList_IsolatedFromRoom()
         {
-            Room room = RoomFactory.Create(BookingExamples.Room());
+            Room room = RoomFactory.Create(TestData.Room());
             room.Equipment.Clear();
 
             CollectionAssert.AreEquivalent(new[] { "Projector", "Speakers" }, room.Equipment);

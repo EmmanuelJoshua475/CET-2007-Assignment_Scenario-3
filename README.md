@@ -1,60 +1,49 @@
-# University Room Booking System
+# University Room Booking
 
-For Scenario 3 of my CET 2007 assignment, I developed a C# console application that university staff can use to book rooms for teaching sessions.
+A C# console application for staff to find teaching rooms, check suitability and reserve a session. Both projects target **.NET Framework 4.8**. Open **UniversityBooking.sln** or **CET 2007 Assignment_Scenario 3.slnx** in Visual Studio 2026 with the .NET desktop development workload and the 4.8 targeting pack.
 
-## Purpose of the application
+## Build and run
 
-A lecturer might find a room with enough seats for a class and still have a problem if the room is missing a projector or is already booked. I wanted staff to be able to check all of this before making a booking.
+1. Extract the complete ZIP into a writable Windows folder. It includes the project's NuGet packages for an offline build. A source-only checkout can use **Restore NuGet Packages** on the solution.
+2. Select **Release / Any CPU**. Set the console application as the startup project, then choose **Build → Rebuild Solution** and press **Ctrl+F5**.
+3. Choose **1** to inspect the rooms or **6** to see the existing reservation. Choose **2** to preview suitability, or **3** to book. The prompts ask for the room ID, module, student count, comma-separated equipment, date and times. Leave equipment blank when none is required. Use **4** to search, **5** to sort by increasing capacity and **7** to exit.
 
-Staff can search for a room by its ID or name, list rooms in order of capacity and view existing bookings. When they select a room, the program checks the class size, equipment and timetable. If the room is unsuitable, it explains why.
+For a quick check, request STD-101 for *Design Studio*, 30 students, projector, on 2027-01-12 from 10:00 to 11:00. The existing Foundations session ends at 10:00. Expect confirmation. Repeat the request to see the overlap reason. Option 6 lists both sessions after a restart.
 
-## Design choices for the program
+From **Developer PowerShell for Visual Studio 2026**, in the solution folder:
 
-### Classes and inheritance
+```powershell
+msbuild UniversityBooking.sln -restore -p:RestorePackagesConfig=true -p:Configuration=Release
+& '.\bin\Release\CET 2007 Assignment_Scenario 3.exe'
+```
 
-I created an abstract class called `Room` because every room has an ID, a name, a seating capacity and a list of equipment. `StandardRoom`, `ComputerLab` and `LectureTheatre` all inherit these details from [Room](Booking_Domain/Room.cs). I added the `Workstations` property to `ComputerLab` because that is the only room type where each student needs a computer.
+## Data
 
-### Polymorphism
+The executable reads its starter catalogue from Booking Data/Available_Rooms.json beside the executable. It contains four illustrative rooms and one booking. The supplied assignment documents describe existing records but include no separate university roster. Supply a compatible seed and a fresh data directory to use a different catalogue. Review the JSON example for exact property names and types.
 
-I made `CheckSuitability()` a virtual method in `Room` so that a room type can change how it checks a session. Standard rooms and lecture theatres use the checks in the base class. A computer lab overrides the method, runs the same checks and then compares the number of students with the number of workstations.
+By default the working directory contains a BookingData subfolder. To select one explicitly, pass its path as the sole command-line argument. Working files are bookings.json, activity.txt (created when a booking attempt is logged), and booking-store.lock. Retain the lock marker across sessions. Its presence records first use. Only one application session can open a given store. On malformed records or loss of an established catalogue, the program identifies the problem. Restore the working file from a known-good copy before reopening. The separate seed keeps the initial example reproducible.
 
-For example, `LAB-201` has 30 seats but only 24 computers. A class of 25 would fit in the room, but one student would be without a computer. The lab rejects the request even though there are five spare seats.
+The booking checks permit adjacent sessions, compare equipment ignoring case, check every required item, and enforce both seating and workstation limits for labs. Equipment and attendance relate to a single room on one date. The application stores dates as yyyy-MM-dd and times as HH:mm. Search matches an exact ID or part of a name. Capacity ties keep their original catalogue order.
 
-### Interfaces and encapsulation
+## Run the tests
 
-I used the [IBookingStore](Booking_Storage/IBookingStore.cs) interface to keep file handling separate from the booking rules. It defines `Load()`, `Save()` and `WriteLog()`. The application uses `JsonBookingStore`, while my [booking tests](BookingTests/BookingServiceTests.cs) can use an in-memory store to check what happens when a save fails.
+Open **Test → Test Explorer → Run All** for the 25 MSTest cases. For all four levels use Developer PowerShell:
 
-I gave `Id`, `Name` and `Capacity` private setters so the menu can display those values without changing them. I also return a copy of the equipment list. Removing a projector from that copy would leave the room’s own list unchanged.
+```powershell
+vstest.console.exe '.\BookingTests\bin\Release\UniversityBookingTests.dll' /Logger:trx
+.\BookingTests\Run-ConsoleCases.ps1
+```
 
-### Design patterns
+Run the script after building Release. It drives the executable in an isolated directory for each case and returns exit code 1 on an observed mismatch. Pass `-Evidence <output.json>` to save fresh transcripts. The same Release build and both test commands are configured for Windows in GitHub Actions.
 
-I used the **Simple Factory** pattern in [RoomFactory](Booking_Domain/RoomFactory.cs). When the program loads a room from JSON, `RoomFactory.Create()` reads its `RoomType` and creates the matching object. This keeps the code for choosing between the three room types in one place.
+## Verification and design files
 
-I used the **Singleton** pattern for [ActivityLogger](Booking_Storage/ActivityLogger.cs). Its constructor is private, and `ActivityLogger.Instance` gives the program the same logger each time. It adds a timestamp to each entry in `activity.txt`, including successful bookings and the reasons for rejected requests.
-
-### Searching and sorting algorithms
-
-I used a linear search in `SearchRooms()` because a search can match more than one room. For example, entering `Room` finds both the Seminar Room and the Tutorial Room. Entering the full ID `STD-101` finds just the Seminar Room.
-
-In `SortRoomsByCapacity()`, I used bubble sort to compare neighbouring rooms and swap them if the larger one comes first. I sorted a copy of the list so staff can still see the original order when they choose **List rooms**.
-
-### Preventing double bookings
-
-In [BookingService](Booking_Domain/BookingService.cs), I check existing bookings for the same room on the same date. The sample timetable has a Foundations class in `STD-101` from 09:00 to 10:00. A second class starting at 09:59 would clash with Foundations, but a 10:00 start is fine because the first class has finished.
-
-### Error handling and exceptions
-
-I used `int.TryParse()` to check the number of students. If someone enters a word, zero or a negative number, the menu asks again.
-
-I used `BookingException` for problems such as a clash and `StorageException` for problems reading or saving files. The program saves the booking to `bookings.json` before confirming it. If the save fails, the slot stays free so staff can try again.
-
-## How to run the program
-
-1. Clone the repository or download and extract the whole ZIP folder.
-2. Open [UniversityBooking.sln](UniversityBooking.sln) in Visual Studio 2026 on Windows with the **.NET desktop development** workload and **.NET Framework 4.8 targeting pack** installed.
-3. In Solution Explorer, right-click the solution and select **Restore NuGet Packages**. Then right-click **University Room Booking** and select **Set as Startup Project**.
-4. Press **F5** or click the green **Start** button to open the console menu.
-
-To try a booking with the [sample data](Booking%20Data/Available_Rooms.json), choose **2 – Check a room**. Enter `STD-101`, `Design Studio`, `30`, `projector`, `2027-01-12`, `10:00` and `11:00` in that order.
-
-Checking the room leaves it free. Choose **3 – Book a room** and enter the same details to reserve it. Close the program with **7**, run it again and choose **6 – List bookings**. You should see both Foundations and Design Studio because the program reloads the saved bookings from the `BookingData` folder.
+| File | Contents |
+|---|---|
+| [Test cases and observed results](BookingTests/Cases.md) | 20 unit, 5 integration, 5 system and 4 acceptance cases |
+| [Verification summary](Docs/Verification.md) | Build, test and document checks plus outstanding evidence |
+| [Teaching reference](Docs/Teaching-reference.md) | Page-indexed notes for Weeks 1–11 and the Week 10 testing cross-reference |
+| [Traceability matrix](Docs/Traceability.md) | Scenario, UML and individual Task 2 requirements |
+| [Design decisions](Docs/Design.md) | Rules, pattern choice, algorithm and storage rationale |
+| [UML document](Docs/University%20Room%20Booking%20UML.docx) | Class diagram in three views and a create-booking sequence |
+| [Reusable UML skill](Skills/course-uml/SKILL.md) | Course notation, design procedure and code comparison |

@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Security;
 using System.Text;
@@ -6,26 +7,26 @@ using System.Text.Json;
 
 namespace UniversityBooking
 {
-    /// <summary>Keeps rooms and bookings in a JSON file that one staff session can open at a time.</summary>
+    /// <summary>Stores a room catalogue and reservations in one JSON file for one open staff session.</summary>
     public sealed class JsonBookingStore : IBookingStore, IDisposable
     {
-        private readonly string bookingFilePath;
+        private readonly string dataPath;
         private readonly string logPath;
         private readonly string seedPath;
         private readonly FileStream sessionLock;
-        private readonly JsonSerializerOptions jsonOptions = new JsonSerializerOptions { WriteIndented = true };
-        private string lastKnownJson;
+        private readonly JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
+        private string loadedJson;
 
-        /// <summary>Locks the booking folder. Load reads the saved file or sets it up on first use.</summary>
-        /// <param name="workingDirectory">Folder for the saved bookings and activity log.</param>
-        /// <param name="seedFile">JSON file to copy when the folder is used for the first time.</param>
-        /// <exception cref="StorageException">The folder cannot be opened or another booking session is using it.</exception>
+        /// <summary>Open the data folder exclusively; call Load to initialise or read the catalogue.</summary>
+        /// <param name="workingDirectory">Writable folder for the live catalogue and activity log.</param>
+        /// <param name="seedFile">Starting JSON used when the live catalogue is first created.</param>
+        /// <exception cref="StorageException">The folder is unavailable or another session holds its lock.</exception>
         public JsonBookingStore(string workingDirectory, string seedFile)
         {
             try
             {
                 Directory.CreateDirectory(workingDirectory);
-                bookingFilePath = Path.Combine(workingDirectory, "bookings.json");
+                dataPath = Path.Combine(workingDirectory, "bookings.json");
                 logPath = Path.Combine(workingDirectory, "activity.txt");
                 seedPath = seedFile;
                 string lockPath = Path.Combine(workingDirectory, "booking-store.lock");
@@ -34,97 +35,97 @@ namespace UniversityBooking
             catch (Exception ex) when (IsFileError(ex))
             {
                 throw new StorageException("Cannot open the booking folder '" + workingDirectory +
-                    "'. Close any other session using this folder and check that you can write to it. " + ex.Message, ex);
+                    "'. Close another booking session or check folder permissions. " + ex.Message, ex);
             }
         }
 
         /// <inheritdoc/>
         public BookingData Load()
         {
-            lastKnownJson = null;
-            string sourcePath = bookingFilePath;
+            loadedJson = null;
+            string sourcePath = dataPath;
             try
             {
                 string json;
-                bool usingStarterFile = false;
+                bool firstUse = false;
                 try
                 {
-                    json = File.ReadAllText(bookingFilePath);
+                    json = File.ReadAllText(dataPath);
                 }
                 catch (FileNotFoundException)
                 {
-                    // A byte in the lock file means this folder already had a booking file.
+                    // A nonempty lock file marks a previously opened catalogue, even across restarts.
                     if (sessionLock.Length > 0)
-                        throw new StorageException("The saved booking file is missing. Restore '" + bookingFilePath + "' from a backup.");
+                        throw new StorageException("The saved booking file is missing. Restore '" + dataPath + "' from a backup.");
 
-                    usingStarterFile = true;
+                    firstUse = true;
                     sourcePath = seedPath;
                     json = File.ReadAllText(seedPath);
                 }
 
                 BookingData data = JsonSerializer.Deserialize<BookingData>(json);
                 if (data == null || data.Rooms == null || data.Bookings == null)
-                    throw new StorageException("Invalid booking data in '" + sourcePath + "'. The JSON file needs a Rooms list and a Bookings list.");
+                    throw new StorageException("Invalid booking data in '" + sourcePath + "'. Supply a JSON object with Rooms and Bookings arrays.");
 
-                if (usingStarterFile)
-                    WriteBookingFile(json, false);
+                if (firstUse)
+                    Commit(json, false);
                 if (sessionLock.Length == 0)
                 {
                     sessionLock.WriteByte(1);
                     sessionLock.Flush(true);
                 }
-                lastKnownJson = json;
+                loadedJson = json;
                 return data;
             }
             catch (JsonException ex)
             {
-                throw new StorageException("Invalid JSON in '" + sourcePath + "'. Check the JSON or restore a backup. " + ex.Message, ex);
+                throw new StorageException("Invalid JSON in '" + sourcePath + "'. Correct or restore the file. " + ex.Message, ex);
             }
             catch (Exception ex) when (IsFileError(ex))
             {
                 throw new StorageException("Cannot load booking data from '" + sourcePath +
-                    "' into '" + bookingFilePath + "'. Check that you can read the source file and write to the booking folder. " + ex.Message, ex);
+                    "' into '" + dataPath + "'. Check the file and its permissions. " + ex.Message, ex);
             }
         }
 
         /// <inheritdoc/>
         public void Save(BookingData data)
         {
-            if (lastKnownJson == null)
-                throw new StorageException("Open and load the booking file before saving changes.");
+            if (loadedJson == null)
+                throw new StorageException("Load the booking file successfully before saving changes.");
 
             try
             {
-                // Check for edits made outside the program before overwriting the file.
-                if (!string.Equals(File.ReadAllText(bookingFilePath), lastKnownJson, StringComparison.Ordinal))
-                    throw new StorageException("The booking file changed after it was loaded. Restart and check it before booking.");
+                // Preserve edits made by a person outside this program since the catalogue was loaded.
+                if (!string.Equals(File.ReadAllText(dataPath), loadedJson, StringComparison.Ordinal))
+                    throw new StorageException("The booking file has changed. Restart to review it before booking.");
 
-                string json = JsonSerializer.Serialize(data, jsonOptions);
-                WriteBookingFile(json, true);
-                lastKnownJson = json;
+                string json = JsonSerializer.Serialize(data, options);
+                Commit(json, true);
+                loadedJson = json;
             }
             catch (Exception ex) when (IsFileError(ex) || ex is JsonException)
             {
-                throw new StorageException("Cannot save '" + bookingFilePath +
-                    "'. Check that the file exists and that you can write to its folder. " + ex.Message, ex);
+                throw new StorageException("Cannot save '" + dataPath +
+                    "'. Check that the file exists and the folder is writable. " + ex.Message, ex);
             }
         }
 
-        private void WriteBookingFile(string json, bool replaceExistingFile)
+        private void Commit(string json, bool replace)
         {
-            // Write the temporary file in the same folder so it can be moved into place.
-            string temporaryPath = bookingFilePath + ".pending";
+            // Stage beside the live file so the final move or replacement uses the same volume.
+            string temporaryPath = dataPath + ".pending";
             try
             {
                 File.WriteAllText(temporaryPath, json, new UTF8Encoding(false));
-                if (replaceExistingFile)
-                    File.Replace(temporaryPath, bookingFilePath, null);
+                if (replace)
+                    File.Replace(temporaryPath, dataPath, null);
                 else
-                    File.Move(temporaryPath, bookingFilePath);
+                    File.Move(temporaryPath, dataPath);
             }
             finally
             {
-                // A failed write or move can leave the temporary file behind.
+                // Move/Replace consumes the pending file on success. A failed write may leave one.
                 if (File.Exists(temporaryPath))
                     File.Delete(temporaryPath);
             }
@@ -135,11 +136,13 @@ namespace UniversityBooking
         {
             try
             {
-                ActivityLogger.Instance.AppendEntry(logPath, message);
+                string timestamp = DateTimeOffset.Now.ToString("o", CultureInfo.InvariantCulture);
+                string singleLine = message.Replace('\r', ' ').Replace('\n', ' ');
+                File.AppendAllText(logPath, timestamp + " " + singleLine + Environment.NewLine);
             }
             catch (Exception ex) when (IsFileError(ex))
             {
-                throw new StorageException("Could not write to the activity log '" + logPath + "'. " + ex.Message, ex);
+                throw new StorageException("Cannot append to the activity log '" + logPath + "'. " + ex.Message, ex);
             }
         }
 
@@ -149,7 +152,7 @@ namespace UniversityBooking
                 || ex is ArgumentException || ex is NotSupportedException;
         }
 
-        /// <summary>Closes the lock so the next session can open the folder. The marker stays on disk.</summary>
+        /// <summary>Release the exclusive booking session. The first-use marker stays on disk.</summary>
         public void Dispose()
         {
             sessionLock.Dispose();

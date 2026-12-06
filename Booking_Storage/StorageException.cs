@@ -2,13 +2,13 @@ using System;
 
 namespace UniversityBooking
 {
-    /// <summary>Reports a problem with the booking files.</summary>
+    /// <summary>A storage failure that can be reported to the person using the console.</summary>
     public sealed class StorageException : Exception
     {
-        /// <summary>Uses the supplied message to explain the file problem.</summary>
+        /// <summary>Describe a storage problem and the action staff can take.</summary>
         public StorageException(string message) : base(message) { }
 
-        /// <summary>Keeps the original error alongside the message shown to staff.</summary>
+        /// <summary>Describe a storage failure while retaining its cause for debugging.</summary>
         public StorageException(string message, Exception cause) : base(message, cause) { }
     }
 }
