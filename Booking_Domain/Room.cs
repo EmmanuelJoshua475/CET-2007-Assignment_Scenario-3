@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 namespace UniversityBooking
 {
-    /// <summary>A room with fixed seating and equipment from the catalogue.</summary>
+    /// <summary>The seats and equipment that all teaching rooms have in common.</summary>
     public abstract class Room
     {
         private readonly List<string> equipment;
 
-        /// <summary>Initialises common room information from a validated catalogue record.</summary>
+        /// <summary>Reads the shared room details from a checked catalogue record.</summary>
         protected Room(RoomRecord record)
         {
             Id = record.Id.Trim();
@@ -17,19 +17,19 @@ namespace UniversityBooking
             equipment = BookingRules.CopyEquipment(record.Equipment);
         }
 
-        /// <summary>Gets the identifier used by booking records.</summary>
+        /// <summary>The room ID used when saving a booking.</summary>
         public string Id { get; private set; }
-        /// <summary>Gets the room name displayed to staff.</summary>
+        /// <summary>The name shown in the room list.</summary>
         public string Name { get; private set; }
-        /// <summary>Gets the room's student seating capacity.</summary>
+        /// <summary>The number of students the room can seat.</summary>
         public int Capacity { get; private set; }
-        /// <summary>Gets a copy of the room's equipment list.</summary>
+        /// <summary>A copy of the equipment list that callers can change.</summary>
         public List<string> Equipment { get { return new List<string>(equipment); } }
-        /// <summary>Gets the type label used in the catalogue and on screen.</summary>
+        /// <summary>The room type shown in the menu and stored in the catalogue.</summary>
         public abstract string RoomType { get; }
 
-        /// <summary>Checks the session details, room capacity and all requested equipment.</summary>
-        /// <returns>The first reason the room is unsuitable, or null when it meets these requirements.</returns>
+        /// <summary>Checks the session details, then checks the seats and equipment.</summary>
+        /// <returns>The first problem found, or null if the room meets the session requirements.</returns>
         public virtual string CheckSuitability(TeachingSession session)
         {
             string error = BookingRules.ValidateSession(session);
@@ -37,16 +37,16 @@ namespace UniversityBooking
                 return error;
             if (session.Students > Capacity)
                 return "Insufficient capacity. " + Id + " seats " + Capacity + " students.";
-            foreach (string required in session.RequiredEquipment)
+            foreach (string requestedItem in session.RequiredEquipment)
             {
-                string item = required.Trim();
-                if (!equipment.Exists(available => string.Equals(available, item, StringComparison.OrdinalIgnoreCase)))
-                    return "Missing required equipment: " + item + ".";
+                string equipmentName = requestedItem.Trim();
+                if (!equipment.Exists(available => string.Equals(available, equipmentName, StringComparison.OrdinalIgnoreCase)))
+                    return "Missing required equipment: " + equipmentName + ".";
             }
             return null;
         }
 
-        internal virtual RoomRecord ToRecord()
+        internal virtual RoomRecord ToRoomRecord()
         {
             return new RoomRecord
             {
@@ -55,7 +55,7 @@ namespace UniversityBooking
         }
     }
 
-    /// <summary>A general teaching room.</summary>
+    /// <summary>A teaching room with the usual seat and equipment checks.</summary>
     public sealed class StandardRoom : Room
     {
         internal StandardRoom(RoomRecord record) : base(record) { }
@@ -63,7 +63,7 @@ namespace UniversityBooking
         public override string RoomType { get { return "Standard Room"; } }
     }
 
-    /// <summary>A teaching room in which each attending student needs one workstation.</summary>
+    /// <summary>A teaching room where each student needs a computer.</summary>
     public sealed class ComputerLab : Room
     {
         internal ComputerLab(RoomRecord record) : base(record)
@@ -73,10 +73,10 @@ namespace UniversityBooking
 
         /// <inheritdoc/>
         public override string RoomType { get { return "Computer Lab"; } }
-        /// <summary>Gets the number of available workstations.</summary>
+        /// <summary>The number of workstations in the lab.</summary>
         public int Workstations { get; private set; }
 
-        /// <summary>Checks the common requirements and one workstation per student.</summary>
+        /// <summary>Checks the seats and equipment before counting workstations.</summary>
         public override string CheckSuitability(TeachingSession session)
         {
             string reason = base.CheckSuitability(session);
@@ -87,15 +87,15 @@ namespace UniversityBooking
             return null;
         }
 
-        internal override RoomRecord ToRecord()
+        internal override RoomRecord ToRoomRecord()
         {
-            RoomRecord record = base.ToRecord();
+            RoomRecord record = base.ToRoomRecord();
             record.Workstations = Workstations;
             return record;
         }
     }
 
-    /// <summary>A lecture theatre with its own catalogue capacity.</summary>
+    /// <summary>A lecture theatre with the seating capacity listed in its room record.</summary>
     public sealed class LectureTheatre : Room
     {
         internal LectureTheatre(RoomRecord record) : base(record) { }

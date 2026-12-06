@@ -3,7 +3,7 @@ using UniversityBooking;
 
 namespace UniversityBookingTests
 {
-    internal static class TestData
+    internal static class BookingExamples
     {
         public static TeachingSession Session(int students = 12, string start = "10:00", string end = "11:00")
         {
@@ -38,26 +38,26 @@ namespace UniversityBookingTests
         }
     }
 
-    // The store double exercises BookingService without touching disk or sharing state between tests.
-    internal sealed class MemoryStore : IBookingStore
+    // Each test gets its own rooms, bookings and log entries in memory.
+    internal sealed class InMemoryBookingStore : IBookingStore
     {
-        public BookingData Data { get; set; } = TestData.Catalogue();
+        public BookingData SavedCatalogue { get; set; } = BookingExamples.Catalogue();
         public bool FailSave { get; set; }
         public bool FailLog { get; set; }
-        public List<string> Log { get; } = new List<string>();
+        public List<string> LogEntries { get; } = new List<string>();
 
-        public BookingData Load() { return Data; }
+        public BookingData Load() { return SavedCatalogue; }
 
         public void Save(BookingData data)
         {
-            if (FailSave) throw new StorageException("Fixture could not save.");
-            Data = data;
+            if (FailSave) throw new StorageException("The test store could not save the bookings.");
+            SavedCatalogue = data;
         }
 
         public void WriteLog(string message)
         {
-            if (FailLog) throw new StorageException("Fixture could not append.");
-            Log.Add(message);
+            if (FailLog) throw new StorageException("The test store could not write the log entry.");
+            LogEntries.Add(message);
         }
     }
 }

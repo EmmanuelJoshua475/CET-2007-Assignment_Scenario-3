@@ -1,21 +1,21 @@
 namespace UniversityBooking
 {
-    /// <summary>Loads and saves booking snapshots and records activity for staff.</summary>
+    /// <summary>Reads and saves the room catalogue and keeps a log of booking attempts.</summary>
     public interface IBookingStore
     {
-        /// <summary>Read the room directory and its reservations.</summary>
-        /// <returns>The data to validate before use.</returns>
-        /// <exception cref="StorageException">The stored data cannot be read.</exception>
+        /// <summary>Reads the rooms and their bookings.</summary>
+        /// <returns>The rooms and bookings for the booking service to check.</returns>
+        /// <exception cref="StorageException">The store could not read the catalogue.</exception>
         BookingData Load();
 
-        /// <summary>Commit a complete validated snapshot.</summary>
-        /// <param name="data">The room directory and bookings after the proposed change.</param>
-        /// <exception cref="StorageException">The snapshot could not be committed.</exception>
+        /// <summary>Saves the full list of rooms and bookings together.</summary>
+        /// <param name="data">The catalogue with the booking changes included.</param>
+        /// <exception cref="StorageException">The store could not save the catalogue.</exception>
         void Save(BookingData data);
 
-        /// <summary>Append one booking activity to the text log.</summary>
-        /// <param name="message">The outcome to record.</param>
-        /// <exception cref="StorageException">The activity log could not be written.</exception>
+        /// <summary>Adds one booking outcome to the activity log.</summary>
+        /// <param name="message">The booking outcome to write.</param>
+        /// <exception cref="StorageException">The store could not add the entry to the log.</exception>
         void WriteLog(string message);
     }
 }

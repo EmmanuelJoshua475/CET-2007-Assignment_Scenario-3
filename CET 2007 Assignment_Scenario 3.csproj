@@ -83,13 +83,16 @@
     <Compile Include="Booking_Domain\Room.cs" />
     <Compile Include="Booking_Domain\RoomFactory.cs" />
     <Compile Include="Booking_Storage\IBookingStore.cs" />
+    <Compile Include="Booking_Storage\ActivityLogger.cs" />
     <Compile Include="Booking_Storage\JsonBookingStore.cs" />
     <Compile Include="Booking_Storage\Records.cs" />
     <Compile Include="Booking_Storage\StorageException.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="BookingData\Logs.txt" />
     <None Include="App.config" />
+    <None Include="Debugging_Reflection.md" />
     <None Include="packages.config" />
     <Content Include="Booking Data\Available_Rooms.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

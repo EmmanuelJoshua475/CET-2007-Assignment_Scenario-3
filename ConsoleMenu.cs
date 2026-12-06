@@ -4,12 +4,12 @@ using System.IO;
 
 namespace UniversityBooking
 {
-    /// <summary>Runs the staff menu and translates booking decisions into console feedback.</summary>
-    internal sealed class ConsoleMenu
+    /// <summary>Shows the room menu and asks staff for the details of a session.</summary>
+    internal sealed class RoomBookingMenu
     {
-        private readonly BookingService service;
+        private BookingService service;
 
-        internal ConsoleMenu(BookingService service)
+        internal RoomBookingMenu(BookingService service)
         {
             this.service = service;
         }
@@ -20,27 +20,27 @@ namespace UniversityBooking
             while (true)
             {
                 Console.WriteLine();
-                Console.WriteLine("1 View rooms     2 Check suitability     3 Create booking");
-                Console.WriteLine("4 Search rooms   5 Sort by capacity      6 View bookings     7 Exit");
+                Console.WriteLine("1 List rooms     2 Check a room          3 Book a room");
+                Console.WriteLine("4 Find rooms     5 Sort by seats         6 List bookings     7 Exit");
                 try
                 {
-                    switch (Read("Choose 1-7").Trim())
+                    switch (ReadAnswer("Menu choice (1-7)").Trim())
                     {
                         case "1": DisplayRooms(service.GetRooms()); break;
-                        case "2": RequestRoom(false); break;
-                        case "3": RequestRoom(true); break;
-                        case "4": DisplayRooms(service.SearchRooms(Read("Room ID or name"))); break;
+                        case "2": CheckOrBookRoom(false); break;
+                        case "3": CheckOrBookRoom(true); break;
+                        case "4": DisplayRooms(service.SearchRooms(ReadAnswer("Room ID or part of its name"))); break;
                         case "5": DisplayRooms(service.SortRoomsByCapacity()); break;
                         case "6": DisplayBookings(); break;
                         case "7":
                             Console.WriteLine("Goodbye.");
                             return;
-                        default: Console.WriteLine("Choose a number from 1 to 7."); break;
+                        default: Console.WriteLine("Choose a number between 1 and 7."); break;
                     }
                 }
                 catch (EndOfStreamException)
                 {
-                    Console.WriteLine("Input ended. Goodbye.");
+                    Console.WriteLine("No more input. Goodbye.");
                     return;
                 }
                 catch (BookingException error)
@@ -49,34 +49,34 @@ namespace UniversityBooking
                 }
                 catch (StorageException error)
                 {
-                    Console.WriteLine("Storage error. " + error.Message);
+                    Console.WriteLine("Could not access the booking files. " + error.Message);
                 }
             }
         }
 
-        private void RequestRoom(bool create)
+        private void CheckOrBookRoom(bool saveBooking)
         {
-            string roomId = Read("Room ID");
-            string module = Read("Module name");
-            int students;
-            while (!int.TryParse(Read("Number of students"), out students) || students <= 0)
+            string roomId = ReadAnswer("Room ID");
+            string moduleName = ReadAnswer("Module name");
+            int studentCount;
+            while (!int.TryParse(ReadAnswer("Number of students"), out studentCount) || studentCount <= 0)
                 Console.WriteLine("Enter a positive whole number.");
 
-            string equipment = Read("Required equipment (comma-separated, or leave blank)").Trim();
+            string equipmentInput = ReadAnswer("Equipment needed (separate items with commas, or leave blank)").Trim();
             var session = new TeachingSession
             {
-                ModuleName = module,
-                Students = students,
-                RequiredEquipment = equipment.Length == 0 ? new List<string>() : new List<string>(equipment.Split(',')),
-                Date = Read("Date (yyyy-MM-dd)").Trim(),
-                StartTime = Read("Start time (HH:mm)").Trim(),
-                EndTime = Read("End time (HH:mm)").Trim()
+                ModuleName = moduleName,
+                Students = studentCount,
+                RequiredEquipment = equipmentInput.Length == 0 ? new List<string>() : new List<string>(equipmentInput.Split(',')),
+                Date = ReadAnswer("Session date (yyyy-MM-dd)").Trim(),
+                StartTime = ReadAnswer("Start time (HH:mm)").Trim(),
+                EndTime = ReadAnswer("End time (HH:mm)").Trim()
             };
 
-            if (!create)
+            if (!saveBooking)
             {
                 string reason = service.CheckSuitability(roomId, session);
-                Console.WriteLine(reason == null ? "Suitable. The room is available." : "Unsuitable. " + reason);
+                Console.WriteLine(reason == null ? "Suitable. The room is available." : "This room cannot be booked for this session. " + reason);
                 return;
             }
 
@@ -84,22 +84,22 @@ namespace UniversityBooking
             {
                 service.CreateBooking(roomId, session);
                 Console.WriteLine("Booking confirmed. {0} | {1} | {2} {3}-{4}",
-                    roomId.Trim(), module.Trim(), session.Date, session.StartTime, session.EndTime);
+                    roomId.Trim(), moduleName.Trim(), session.Date, session.StartTime, session.EndTime);
             }
             finally
             {
                 if (!string.IsNullOrEmpty(service.LastLogWarning))
-                    Console.WriteLine("Activity log warning. " + service.LastLogWarning);
+                    Console.WriteLine("Could not write to the activity log. " + service.LastLogWarning);
             }
         }
 
-        private static string Read(string prompt)
+        private static string ReadAnswer(string prompt)
         {
             Console.Write(prompt + ": ");
-            string line = Console.ReadLine();
-            if (line == null)
+            string answer = Console.ReadLine();
+            if (answer == null)
                 throw new EndOfStreamException();
-            return line;
+            return answer;
         }
 
         private static void DisplayRooms(List<Room> rooms)
@@ -109,9 +109,9 @@ namespace UniversityBooking
             foreach (Room room in rooms)
             {
                 var lab = room as ComputerLab;
-                string workstations = lab == null ? "" : " | workstations " + lab.Workstations;
+                string workstationText = lab == null ? "" : " | workstations " + lab.Workstations;
                 Console.WriteLine("{0} | {1} | {2} | capacity {3} | equipment {4}{5}",
-                    room.Id, room.Name, room.RoomType, room.Capacity, EquipmentText(room.Equipment), workstations);
+                    room.Id, room.Name, room.RoomType, room.Capacity, FormatEquipment(room.Equipment), workstationText);
             }
         }
 
@@ -124,13 +124,13 @@ namespace UniversityBooking
                 TeachingSession session = booking.Session;
                 Console.WriteLine("{0} | {1} | {2} {3}-{4} | students {5} | equipment {6}",
                     booking.RoomId, session.ModuleName, session.Date, session.StartTime,
-                    session.EndTime, session.Students, EquipmentText(session.RequiredEquipment));
+                    session.EndTime, session.Students, FormatEquipment(session.RequiredEquipment));
             }
         }
 
-        private static string EquipmentText(List<string> items)
+        private static string FormatEquipment(List<string> equipmentNames)
         {
-            return items.Count == 0 ? "none" : string.Join(", ", items);
+            return equipmentNames.Count == 0 ? "none" : string.Join(", ", equipmentNames);
         }
     }
 }

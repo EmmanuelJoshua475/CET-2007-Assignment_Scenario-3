@@ -10,7 +10,7 @@ The staff member is the user. Scenario 3 spans pp. 4–5 of Project Assignment.p
 | S3-04 | Staff can create a booking when every check succeeds (p. 4–5) | W10 pp. 10–15, cross-component checks | Booking_Domain/BookingService.cs · CreateBooking | A-02, A-04 | Verified |
 | S3-05 | Staff can search rooms by ID (p. 4–5) | W8 pp. 10–13, linear search | Booking_Domain/BookingService.cs · SearchRooms | A-01 | Verified |
 | S3-06 | Staff can search rooms by name (p. 4–5) | W8 pp. 10–13, linear search | Booking_Domain/BookingService.cs · SearchRooms | A-01 | Verified |
-| S3-07 | Staff can sort rooms by capacity (p. 4–5) | W8 pp. 27–30, insertion sort | Booking_Domain/BookingService.cs · SortRoomsByCapacity | I-04, A-01 | Verified |
+| S3-07 | Staff can sort rooms by capacity (p. 4–5) | W8 pp. 21–26, bubble sort | Booking_Domain/BookingService.cs · SortRoomsByCapacity | I-04, A-01 | Verified |
 | S3-08 | Staff can view bookings (p. 4) | W6 pp. 22–23, list display | ConsoleMenu.cs · DisplayBookings | S-01, A-02 | Verified |
 | S3-09 | Staff can exit (p. 4) | W7 pp. 8–10, console | ConsoleMenu.cs · Run | S-01 | Verified |
 | S3-10 | Represent Standard Room, Computer Lab and Lecture Theatre (p. 5) | W2 pp. 4–10, hierarchy | Booking_Domain/Room.cs · Room, StandardRoom, ComputerLab, LectureTheatre | U-01, U-03, U-07; S-01 | Verified |
@@ -44,9 +44,9 @@ The staff member is the user. Scenario 3 spans pp. 4–5 of Project Assignment.p
 | T2-16 | Handle missing files during I/O (p. 6) | W7 pp. 24–25, file recovery | Booking_Storage/JsonBookingStore.cs · Load | S-01/04 | Verified |
 | T2-17 | Handle malformed data during I/O (p. 6) | W7 pp. 24–28, JSON exceptions | Booking_Storage/JsonBookingStore.cs · Load | S-03 | Verified |
 | T2-18 | Implement at least one applicable search algorithm (p. 6) | W8 pp. 10–20, search | Booking_Domain/BookingService.cs · SearchRooms | A-01; explicit foreach scan | Verified |
-| T2-19 | Implement at least one basic manual sort (p. 6) | W8 pp. 23–30, manual sorts | Booking_Domain/BookingService.cs · SortRoomsByCapacity | I-04, A-01; inspected manual shift and insertion | Verified |
+| T2-19 | Implement at least one basic manual sort (p. 6) | W8 pp. 21–26, bubble sort | Booking_Domain/BookingService.cs · SortRoomsByCapacity | I-04, A-01 and inspection of adjacent swaps | Verified |
 | T2-20 | Demonstrate search on real system records (p. 6) | W8 pp. 10–13, searching a collection | ConsoleMenu.cs · Run, option 4 | A-01 actual console transcript | Verified |
-| T2-21 | Demonstrate sorting on real system records (p. 6) | W8 pp. 27–30, insertion sort | ConsoleMenu.cs · Run, option 5 | A-01 actual console transcript | Verified |
+| T2-21 | Demonstrate sorting on real system records (p. 6) | W8 pp. 21–26, bubble sort | ConsoleMenu.cs · Run, option 5 | A-01 actual console transcript | Verified |
 | T2-22 | Handle invalid input with appropriate exception handling (p. 6) | W4 pp. 19–26, targeted recovery | ConsoleMenu.cs · Run, RequestRoom; Booking_Domain/BookingException.cs | S-02/05, A-03 | Verified |
 | T2-23 | Handle file errors with appropriate exception handling (p. 6) | W4 pp. 21–23, W7 pp. 24–28, I/O | Program.cs · Main; Booking_Storage/JsonBookingStore.cs · Load, Save | S-03/04, I-02 | Verified |
 | T2-24 | Apply suitable design patterns (p. 6) | W5 pp. 17–30, pattern selection | Booking_Domain/RoomFactory.cs · Create | U-01/02, A-03; rationale in Design.md | Verified |

@@ -2,32 +2,32 @@ using System;
 
 namespace UniversityBooking
 {
-    /// <summary>Builds the appropriate room subtype for a catalogue record.</summary>
+    /// <summary>Creates the kind of room named in the catalogue.</summary>
     public static class RoomFactory
     {
-        /// <summary>Checks required catalogue fields and constructs the named room type.</summary>
-        /// <exception cref="BookingException">The record is incomplete, unsupported or invalid.</exception>
+        /// <summary>Checks the room details before creating the room.</summary>
+        /// <exception cref="BookingException">The record is missing a required value or contains invalid room details.</exception>
         public static Room Create(RoomRecord record)
         {
             if (record == null || string.IsNullOrWhiteSpace(record.Id) || string.IsNullOrWhiteSpace(record.Name))
-                throw new BookingException("Each room needs an ID and a name.");
+                throw new BookingException("Enter both an ID and a name for each room.");
             if (record.Capacity <= 0)
-                throw new BookingException("Room " + record.Id + " must have positive capacity.");
+                throw new BookingException("Room " + record.Id + " must have at least one seat.");
             if (record.Equipment == null || record.Equipment.Exists(string.IsNullOrWhiteSpace))
-                throw new BookingException("Room " + record.Id + " needs an equipment list with valid names.");
+                throw new BookingException("Room " + record.Id + " needs an equipment list with a name for each item.");
 
-            string type = (record.RoomType ?? "").Trim();
-            if (type.Equals("Computer Lab", StringComparison.OrdinalIgnoreCase))
+            string roomType = (record.RoomType ?? "").Trim();
+            if (roomType.Equals("Computer Lab", StringComparison.OrdinalIgnoreCase))
             {
                 if (!record.Workstations.HasValue || record.Workstations.Value < 0)
-                    throw new BookingException("Computer lab " + record.Id + " needs a non-negative workstation count.");
+                    throw new BookingException("Computer lab " + record.Id + " needs a workstation count of zero or more.");
                 return new ComputerLab(record);
             }
-            if (type.Equals("Standard Room", StringComparison.OrdinalIgnoreCase))
+            if (roomType.Equals("Standard Room", StringComparison.OrdinalIgnoreCase))
                 return new StandardRoom(record);
-            if (type.Equals("Lecture Theatre", StringComparison.OrdinalIgnoreCase))
+            if (roomType.Equals("Lecture Theatre", StringComparison.OrdinalIgnoreCase))
                 return new LectureTheatre(record);
-            throw new BookingException("Unknown room type '" + type + "' for " + record.Id + ".");
+            throw new BookingException("Unknown room type '" + roomType + "' for " + record.Id + ".");
         }
     }
 }

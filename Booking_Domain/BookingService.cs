@@ -3,21 +3,21 @@ using System.Collections.Generic;
 
 namespace UniversityBooking
 {
-    /// <summary>Maintains the room catalogue and commits conflict-free teaching sessions.</summary>
+    /// <summary>Keeps track of rooms and checks booking requests against the timetable.</summary>
     public sealed class BookingService
     {
         private readonly IBookingStore store;
         private readonly List<Room> rooms = new List<Room>();
         private readonly List<Booking> bookings = new List<Booking>();
 
-        /// <summary>Loads and checks the entire catalogue, including previously saved bookings.</summary>
+        /// <summary>Reads the rooms first, then checks the saved bookings against them.</summary>
         public BookingService(IBookingStore store)
         {
             this.store = store ?? throw new ArgumentNullException(nameof(store));
-            BookingData data = store.Load();
-            if (data == null || data.Rooms == null || data.Bookings == null)
-                throw new BookingException("Room and booking lists are required.");
-            foreach (RoomRecord record in data.Rooms)
+            BookingData catalogue = store.Load();
+            if (catalogue == null || catalogue.Rooms == null || catalogue.Bookings == null)
+                throw new BookingException("The catalogue needs both a room list and a booking list.");
+            foreach (RoomRecord record in catalogue.Rooms)
             {
                 Room room = RoomFactory.Create(record);
                 if (FindRoom(room.Id) != null)
@@ -25,64 +25,69 @@ namespace UniversityBooking
                 rooms.Add(room);
                 LogActivity("Created room " + room.Id + " (capacity " + room.Capacity + ")");
             }
-            foreach (Booking saved in data.Bookings)
+            foreach (Booking savedBooking in catalogue.Bookings)
             {
-                if (saved == null)
-                    throw new BookingException("Empty booking record.");
-                bookings.Add(Prepare(saved.RoomId, saved.Session));
+                if (savedBooking == null)
+                    throw new BookingException("The booking list contains an empty entry.");
+                bookings.Add(BuildBooking(savedBooking.RoomId, savedBooking.Session));
             }
         }
 
-        /// <summary>Gets a warning if the latest create request could not write its activity log.</summary>
+        /// <summary>The log error from loading rooms or the latest booking attempt, if any.</summary>
         public string LastLogWarning { get; private set; }
 
-        /// <summary>Returns rooms in catalogue order.</summary>
+        /// <summary>Lists rooms in their original catalogue order.</summary>
         public List<Room> GetRooms() { return new List<Room>(rooms); }
 
-        /// <summary>Returns independent copies of current bookings.</summary>
+        /// <summary>Returns copies so callers can change them without changing the bookings.</summary>
         public List<Booking> GetBookings()
         {
-            return bookings.ConvertAll(b => new Booking { RoomId = b.RoomId, Session = BookingRules.CopySession(b.Session) });
+            return bookings.ConvertAll(booking => new Booking { RoomId = booking.RoomId, Session = BookingRules.CopySession(booking.Session) });
         }
 
         private Room FindRoom(string id)
         {
-            return rooms.Find(r => string.Equals(r.Id, id?.Trim(), StringComparison.OrdinalIgnoreCase));
+            return rooms.Find(room => string.Equals(room.Id, id?.Trim(), StringComparison.OrdinalIgnoreCase));
         }
 
-        /// <summary>Scans the catalogue for an exact ID or part of a room name.</summary>
+        /// <summary>Checks each room for a matching ID or a name containing the search text.</summary>
         public List<Room> SearchRooms(string query)
         {
             if (string.IsNullOrWhiteSpace(query))
-                throw new BookingException("Enter a room ID or name.");
-            string term = query.Trim();
+                throw new BookingException("Enter the room ID or part of the room name.");
+            string searchTerm = query.Trim();
             var matches = new List<Room>();
             foreach (Room room in rooms)
-                if (room.Id.Equals(term, StringComparison.OrdinalIgnoreCase) ||
-                    room.Name.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0)
+                if (room.Id.Equals(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    room.Name.IndexOf(searchTerm, StringComparison.OrdinalIgnoreCase) >= 0)
                     matches.Add(room);
             return matches;
         }
 
-        /// <summary>Uses stable insertion sort to return rooms in ascending capacity order.</summary>
+        /// <summary>Uses bubble sort to list smaller rooms first. Rooms of equal size keep their order.</summary>
         public List<Room> SortRoomsByCapacity()
         {
-            var sorted = GetRooms();
-            for (int i = 1; i < sorted.Count; i++)
+            var sortedRooms = GetRooms();
+            for (int lastUnsortedIndex = sortedRooms.Count - 1; lastUnsortedIndex > 0; lastUnsortedIndex--)
             {
-                Room next = sorted[i];
-                int j = i;
-                while (j > 0 && sorted[j - 1].Capacity > next.Capacity)
+                bool swapped = false;
+                for (int i = 0; i < lastUnsortedIndex; i++)
                 {
-                    sorted[j] = sorted[j - 1];
-                    j--;
+                    if (sortedRooms[i].Capacity > sortedRooms[i + 1].Capacity)
+                    {
+                        Room largerRoom = sortedRooms[i];
+                        sortedRooms[i] = sortedRooms[i + 1];
+                        sortedRooms[i + 1] = largerRoom;
+                        swapped = true;
+                    }
                 }
-                sorted[j] = next;
+                if (!swapped)
+                    break;
             }
-            return sorted;
+            return sortedRooms;
         }
 
-        /// <summary>Returns the first unmet requirement, or null when the room is available.</summary>
+        /// <summary>Returns the first reason a room cannot be booked, or null if it is available.</summary>
         public string CheckSuitability(string roomId, TeachingSession session)
         {
             Room room = FindRoom(roomId);
@@ -91,14 +96,15 @@ namespace UniversityBooking
             string reason = room.CheckSuitability(session);
             if (reason != null)
                 return reason;
-            foreach (Booking other in bookings)
-                if (other.RoomId == room.Id && other.Session.Date == session.Date &&
-                    BookingRules.Overlaps(session.StartTime, session.EndTime, other.Session.StartTime, other.Session.EndTime))
-                    return "Requested time overlaps " + other.Session.ModuleName + " in " + room.Id + ".";
+            foreach (Booking existingBooking in bookings)
+                if (string.Equals(existingBooking.RoomId, room.Id, StringComparison.OrdinalIgnoreCase) &&
+                    existingBooking.Session.Date == session.Date &&
+                    BookingRules.Overlaps(session.StartTime, session.EndTime, existingBooking.Session.StartTime, existingBooking.Session.EndTime))
+                    return "This session overlaps " + existingBooking.Session.ModuleName + " in " + room.Id + ".";
             return null;
         }
 
-        private Booking Prepare(string roomId, TeachingSession session)
+        private Booking BuildBooking(string roomId, TeachingSession session)
         {
             string reason = CheckSuitability(roomId, session);
             if (reason != null)
@@ -106,35 +112,35 @@ namespace UniversityBooking
             return new Booking { RoomId = FindRoom(roomId).Id, Session = BookingRules.CopySession(session) };
         }
 
-        /// <summary>Validates and saves one booking before making it visible to staff.</summary>
-        /// <exception cref="BookingException">The room or session is unsuitable.</exception>
-        /// <exception cref="StorageException">The new snapshot could not be saved.</exception>
+        /// <summary>Checks the request and saves it before adding it to the booking list.</summary>
+        /// <exception cref="BookingException">The room cannot be booked for this session.</exception>
+        /// <exception cref="StorageException">The updated catalogue could not be saved.</exception>
         public void CreateBooking(string roomId, TeachingSession session)
         {
             LastLogWarning = null;
             Booking booking;
             try
             {
-                booking = Prepare(roomId, session);
-                var snapshot = new BookingData { Rooms = rooms.ConvertAll(r => r.ToRecord()), Bookings = GetBookings() };
-                snapshot.Bookings.Add(new Booking { RoomId = booking.RoomId, Session = BookingRules.CopySession(booking.Session) });
-                store.Save(snapshot);
+                booking = BuildBooking(roomId, session);
+                var catalogueToSave = new BookingData { Rooms = rooms.ConvertAll(room => room.ToRoomRecord()), Bookings = GetBookings() };
+                catalogueToSave.Bookings.Add(new Booking { RoomId = booking.RoomId, Session = BookingRules.CopySession(booking.Session) });
+                store.Save(catalogueToSave);
             }
             catch (BookingException error)
             {
-                Log("Rejected " + roomId + ": " + error.Message);
+                LogActivity("Rejected booking for " + roomId + ": " + error.Message);
                 throw;
             }
             catch (StorageException error)
             {
-                Log("Save failed for " + roomId + ": " + error.Message);
+                LogActivity("Could not save the booking for " + roomId + ": " + error.Message);
                 throw;
             }
             bookings.Add(booking);
-            Log("Booked " + booking.RoomId + " " + booking.Session.ModuleName + " " + session.Date + " " + session.StartTime + "-" + session.EndTime);
+            LogActivity("Booked " + booking.RoomId + " " + booking.Session.ModuleName + " " + session.Date + " " + session.StartTime + "-" + session.EndTime);
         }
 
-        private void Log(string message)
+        private void LogActivity(string message)
         {
             try { store.WriteLog(message); }
             catch (StorageException error) { LastLogWarning = error.Message; }
