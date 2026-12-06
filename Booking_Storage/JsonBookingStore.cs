@@ -25,7 +25,7 @@ namespace UniversityBooking
             try
             {
                 Directory.CreateDirectory(workingDirectory);
-                dataPath = Path.Combine(workingDirectory, "bookings.json");
+                bookingFilePath = Path.Combine(workingDirectory, "bookings.json");
                 logPath = Path.Combine(workingDirectory, "activity.txt");
                 seedPath = seedFile;
                 string lockPath = Path.Combine(workingDirectory, "booking-store.lock");
@@ -46,16 +46,16 @@ namespace UniversityBooking
             try
             {
                 string json;
-                bool firstUse = false;
+                bool usingStarterFile = false;
                 try
                 {
-                    json = File.ReadAllText(dataPath);
+                    json = File.ReadAllText(bookingFilePath);
                 }
                 catch (FileNotFoundException)
                 {
                     // A byte in the lock file means this folder already had a booking file.
                     if (sessionLock.Length > 0)
-                        throw new StorageException("The saved booking file is missing. Restore '" + dataPath + "' from a backup.");
+                        throw new StorageException("The saved booking file is missing. Restore '" + bookingFilePath + "' from a backup.");
 
                     usingStarterFile = true;
                     sourcePath = seedPath;

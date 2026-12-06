@@ -2,7 +2,7 @@ using System;
 
 namespace UniversityBooking
 {
-    /// <summary>Builds the appropriate room subtype for a catalogue record.</summary>
+    /// <summary>Creates the kind of room named in the catalogue.</summary>
     public static class RoomFactory
     {
         /// <summary>Checks the room details before creating the room.</summary>
@@ -20,14 +20,14 @@ namespace UniversityBooking
             if (roomType.Equals("Computer Lab", StringComparison.OrdinalIgnoreCase))
             {
                 if (!record.Workstations.HasValue || record.Workstations.Value < 0)
-                    throw new BookingException("Computer lab " + record.Id + " needs a non-negative workstation count.");
+                    throw new BookingException("Computer lab " + record.Id + " needs a workstation count of zero or more.");
                 return new ComputerLab(record);
             }
-            if (type.Equals("Standard Room", StringComparison.OrdinalIgnoreCase))
+            if (roomType.Equals("Standard Room", StringComparison.OrdinalIgnoreCase))
                 return new StandardRoom(record);
-            if (type.Equals("Lecture Theatre", StringComparison.OrdinalIgnoreCase))
+            if (roomType.Equals("Lecture Theatre", StringComparison.OrdinalIgnoreCase))
                 return new LectureTheatre(record);
-            throw new BookingException("Unknown room type '" + type + "' for " + record.Id + ".");
+            throw new BookingException("Unknown room type '" + roomType + "' for " + record.Id + ".");
         }
     }
 }

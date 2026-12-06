@@ -1,0 +1,1 @@
+There is a problem with the saved rooms or bookings. Room B must have at least one seat.

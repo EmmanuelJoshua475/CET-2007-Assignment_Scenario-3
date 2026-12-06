@@ -4,68 +4,68 @@ using System.Globalization;
 
 namespace UniversityBooking
 {
-    /// <summary>Checks session input and compares teaching intervals on one calendar day.</summary>
+    /// <summary>Checks session details and whether two sessions on the same day overlap.</summary>
     public static class BookingRules
     {
-        /// <summary>Returns the first input error, or null when a session is well formed.</summary>
+        /// <summary>Returns the first problem with the session, or null if the details are valid.</summary>
         public static string ValidateSession(TeachingSession session)
         {
             if (session == null)
-                return "Teaching session details are required.";
+                return "Enter the details of the teaching session.";
             if (string.IsNullOrWhiteSpace(session.ModuleName))
-                return "Enter a module name.";
+                return "Enter the name of the module.";
             if (session.Students <= 0)
-                return "The number of students must be positive.";
+                return "A session needs at least one student.";
             if (session.RequiredEquipment == null)
-                return "Provide the required equipment list. Use an empty list if none is needed.";
+                return "Include an equipment list. Leave it empty if the class needs nothing.";
             if (session.RequiredEquipment.Exists(string.IsNullOrWhiteSpace))
-                return "Equipment names cannot be blank.";
+                return "Give each item of equipment a name.";
 
             DateTime date;
             if (!DateTime.TryParseExact(session.Date, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out date))
-                return "Enter a valid date in yyyy-MM-dd format.";
+                return "Enter the session date as yyyy-MM-dd.";
 
-            return CheckTimes(session.StartTime, session.EndTime);
+            return CheckSessionTimes(session.StartTime, session.EndTime);
         }
 
-        /// <summary>Checks whether two same-day time intervals share any occupied minutes.</summary>
-        /// <param name="startA">Start of the first interval in HH:mm format.</param>
-        /// <param name="endA">End of the first interval in HH:mm format.</param>
-        /// <param name="startB">Start of the second interval in HH:mm format.</param>
-        /// <param name="endB">End of the second interval in HH:mm format.</param>
-        /// <returns>True for an intersection. Intervals touching at an endpoint are adjacent.</returns>
-        /// <exception cref="BookingException">A time is malformed or an interval has no positive duration.</exception>
+        /// <summary>Checks whether two sessions on the same day use any of the same minutes.</summary>
+        /// <param name="startA">Start time of the first session in HH:mm format.</param>
+        /// <param name="endA">End time of the first session in HH:mm format.</param>
+        /// <param name="startB">Start time of the second session in HH:mm format.</param>
+        /// <param name="endB">End time of the second session in HH:mm format.</param>
+        /// <returns>True if the sessions overlap. One can start as soon as the other ends.</returns>
+        /// <exception cref="BookingException">A time is invalid or a session ends at or before its start.</exception>
         public static bool Overlaps(string startA, string endA, string startB, string endB)
         {
-            string error = CheckTimes(startA, endA) ?? CheckTimes(startB, endB);
+            string error = CheckSessionTimes(startA, endA) ?? CheckSessionTimes(startB, endB);
             if (error != null)
                 throw new BookingException(error);
 
-            // Zero-padded 24-hour times compare in chronological order.
+            // HH:mm always has two digits for each part, so the strings sort in time order.
             return string.CompareOrdinal(startA, endB) < 0 && string.CompareOrdinal(startB, endA) < 0;
         }
 
-        private static string CheckTimes(string start, string end)
+        private static string CheckSessionTimes(string start, string end)
         {
-            DateTime startValue;
-            DateTime endValue;
+            DateTime parsedStart;
+            DateTime parsedEnd;
             if (!DateTime.TryParseExact(start, "HH:mm", CultureInfo.InvariantCulture,
-                    DateTimeStyles.None, out startValue) ||
+                    DateTimeStyles.None, out parsedStart) ||
                 !DateTime.TryParseExact(end, "HH:mm", CultureInfo.InvariantCulture,
-                    DateTimeStyles.None, out endValue))
-                return "Enter valid start and end times in HH:mm format.";
-            if (endValue.TimeOfDay <= startValue.TimeOfDay)
-                return "The end time must be later than the start time on the same date.";
+                    DateTimeStyles.None, out parsedEnd))
+                return "Use HH:mm for both the start and end times.";
+            if (parsedEnd.TimeOfDay <= parsedStart.TimeOfDay)
+                return "The session must end after it starts, on the same day.";
             return null;
         }
 
-        internal static List<string> CopyEquipment(List<string> items)
+        internal static List<string> CopyEquipment(List<string> equipmentNames)
         {
-            List<string> copy = new List<string>();
-            foreach (string item in items)
-                copy.Add(item.Trim());
-            return copy;
+            List<string> trimmedNames = new List<string>();
+            foreach (string item in equipmentNames)
+                trimmedNames.Add(item.Trim());
+            return trimmedNames;
         }
 
         internal static TeachingSession CopySession(TeachingSession session)

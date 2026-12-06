@@ -3,7 +3,7 @@ using UniversityBooking;
 
 namespace UniversityBookingTests
 {
-    internal static class TestData
+    internal static class BookingExamples
     {
         public static TeachingSession Session(int students = 12, string start = "10:00", string end = "11:00")
         {

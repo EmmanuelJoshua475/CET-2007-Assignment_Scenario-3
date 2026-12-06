@@ -1,0 +1,15 @@
+        public BookingService(IBookingStore store)
+        {
+            this.store = store ?? throw new ArgumentNullException(nameof(store));
+            BookingData catalogue = store.Load();
+            if (catalogue == null || catalogue.Rooms == null || catalogue.Bookings == null)
+                throw new BookingException("The catalogue needs both a room list and a booking list.");
+            foreach (RoomRecord record in catalogue.Rooms)
+            {
+                Room room = RoomFactory.Create(record);
+                if (FindRoom(room.Id) != null)
+                    throw new BookingException("Duplicate room ID: " + room.Id);
+                rooms.Add(room);
+                LogActivity("Created room " + room.Id + " (capacity " + room.Capacity + ")");
+            }
+            foreach (Booking savedBooking in catalogue.Bookings)

@@ -60,8 +60,8 @@ namespace UniversityBookingTests
         [Description("U-06")]
         public void CheckSuitability_MixedCaseEquipment_ReturnsSuitable()
         {
-            Room room = RoomFactory.Create(TestData.Room());
-            TeachingSession session = TestData.Session();
+            Room room = RoomFactory.Create(BookingExamples.Room());
+            TeachingSession session = BookingExamples.Session();
             session.RequiredEquipment = new List<string> { "PROJECTOR", "speakers" };
 
             Assert.IsNull(room.CheckSuitability(session));
@@ -71,23 +71,23 @@ namespace UniversityBookingTests
         [Description("U-07")]
         public void CheckSuitability_ExactWorkstationCount_ReturnsSuitable()
         {
-            Room room = RoomFactory.Create(TestData.Room(type: "Computer Lab", workstations: 12));
-            Assert.IsNull(room.CheckSuitability(TestData.Session(12)));
+            Room room = RoomFactory.Create(BookingExamples.Room(type: "Computer Lab", workstations: 12));
+            Assert.IsNull(room.CheckSuitability(BookingExamples.Session(12)));
         }
 
         [TestMethod]
         [Description("U-08")]
         public void CheckSuitability_OneStudentOverWorkstations_ReturnsWorkstationReason()
         {
-            Room room = RoomFactory.Create(TestData.Room(type: "Computer Lab", workstations: 12));
-            StringAssert.Contains(room.CheckSuitability(TestData.Session(13)).ToLowerInvariant(), "workstation");
+            Room room = RoomFactory.Create(BookingExamples.Room(type: "Computer Lab", workstations: 12));
+            StringAssert.Contains(room.CheckSuitability(BookingExamples.Session(13)).ToLowerInvariant(), "workstation");
         }
 
         [TestMethod]
         [Description("U-09")]
         public void Equipment_EditReturnedList_IsolatedFromRoom()
         {
-            Room room = RoomFactory.Create(TestData.Room());
+            Room room = RoomFactory.Create(BookingExamples.Room());
             room.Equipment.Clear();
 
             CollectionAssert.AreEquivalent(new[] { "Projector", "Speakers" }, room.Equipment);

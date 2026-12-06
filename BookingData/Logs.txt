@@ -1,0 +1,12 @@
+2024-12-17T09:15:23.4521000+00:00 Room creation attempt: ID=, Name=Computer Lab 1, Capacity=20, Type=Computer Lab
+2024-12-17T09:16:45.8932100+00:00 Room creation attempt: ID=B202, Name=, Capacity=30, Type=Standard Room
+2024-12-17T09:18:12.1654300+00:00 Room creation attempt: ID=C303, Name=Lecture Theatre, Capacity=-5, Type=Lecture Theatre
+2024-12-17T09:19:37.5287400+00:00 Room creation attempt: ID=NULL, Name=Lab A, Capacity=15, Type=Computer Lab
+2024-12-17T09:21:08.9412600+00:00 Room creation attempt: ID=D404, Name=Meeting Room, Capacity=0, Type=Standard Room
+2024-12-17T09:23:19.3766200+00:00 Room creation attempt: ID=E505, Name=Study Area, Capacity=25, Type=Unknown Type
+2024-12-17T09:25:44.7541800+00:00 Room creation attempt: ID=F606, Name=Testing Room, Capacity=40, Type=
+2024-12-17T09:27:56.2135400+00:00 Room creation attempt: ID=NULL, Name=NULL, Capacity=0, Type=NULL
+2024-12-17T09:30:15.6482900+00:00 Room creation attempt: ID=A101, Name=Main Lecture Hall, Capacity=5, Type=Computer Lab
+2024-12-17T09:32:42.1807300+00:00 Room creation attempt: ID=G707, Name=Lab with bad workstations, Capacity=50, Type=Computer Lab
+2024-12-17T09:35:18.9215600+00:00 Booked A101 Computer Science I 2024-12-18 09:00-11:00
+2024-12-17T09:37:42.3687100+00:00 Booked B202 Mathematics II 2024-12-18 14:00-16:00
