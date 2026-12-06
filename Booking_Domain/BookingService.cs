@@ -97,7 +97,8 @@ namespace UniversityBooking
             if (reason != null)
                 return reason;
             foreach (Booking existingBooking in bookings)
-                if (existingBooking.RoomId == room.Id && existingBooking.Session.Date == session.Date &&
+                if (string.Equals(existingBooking.RoomId, room.Id, StringComparison.OrdinalIgnoreCase) &&
+                    existingBooking.Session.Date == session.Date &&
                     BookingRules.Overlaps(session.StartTime, session.EndTime, existingBooking.Session.StartTime, existingBooking.Session.EndTime))
                     return "This session overlaps " + existingBooking.Session.ModuleName + " in " + room.Id + ".";
             return null;
